@@ -5,6 +5,9 @@ import "./page-enter.js";                   // page entrance on Work, Lab, About
 
 smoothCorners();
 
+// Google Analytics 4 (§14a): its own file, so a blocked or failing load never breaks the page.
+import("./measure.js").catch(() => {});
+
 // ---------- Theme ----------
 // Default: light. Once the visitor uses the toggle, their choice is remembered
 // (localStorage "theme") and applied before paint by theme-init.js.

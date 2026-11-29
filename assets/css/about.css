@@ -188,6 +188,15 @@
   text-wrap: balance;
 }
 .about-closing .about-actions { margin-top: 48px; }
+/* 7.10 Analytics note: styled like the project disclaimer (§5), 48px under the buttons. */
+.about-closing__note {
+  margin-top: 48px;
+  font-size: var(--meta-size-small);
+  line-height: var(--meta-lh);
+  font-weight: var(--meta-weight);
+  letter-spacing: var(--tracking-small);
+  color: var(--ink-3);
+}
 
 /* ---------- Buttons ---------- */
 .about-actions {
