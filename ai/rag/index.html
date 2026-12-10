@@ -71,6 +71,7 @@
       <div class="project-hero__body">
         <h1 class="project-hero__title" data-enter>RAG Q&amp;A</h1>
         <p class="project-hero__intro" data-enter>Answers questions about my design spec and shows the exact lines it used. If a quote or value can't be found in the spec, the answer is hidden.</p>
+        <p class="project-hero__intro ai-hero__problem" data-enter>An answer that sounds confident but is invented is the worst outcome, because it looks just as trustworthy as a real one.</p>
         <dl class="info-line" data-enter>
           <div><dt>Type</dt><dd>Internal tool, RAG</dd></div>
           <div><dt>Stack</dt><dd>Workers AI · Vectorize · Structured output</dd></div>
@@ -85,7 +86,7 @@
           <video class="shot__video" muted loop playsinline preload="none" width="1280" height="800" aria-label="RAG Q&amp;A demo video">
             <source src="/ai/rag/demo.mp4" type="video/mp4">
           </video>
-          <button class="video-toggle sq" data-squircle="12" type="button" aria-label="Pause animation">
+          <button class="video-toggle sq" data-squircle="12" type="button" aria-label="Pause video" data-label-play="Play video" data-label-pause="Pause video">
             <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
             <svg class="video-toggle__icon" viewBox="0 0 20 20" aria-hidden="true"><path class="video-toggle__pause" d="M7.5 5.5v9M12.5 5.5v9"/><path class="video-toggle__play" d="M7.5 5.2v9.6l7.4-4.8z"/></svg>
           </button>
@@ -137,13 +138,13 @@
           </tbody>
         </table>
       </div>
-      <p class="ai-block__text" data-reveal="text">20 fake answers with one wrong value each: the guard blocked 20 of 20.</p>
+      <p class="ai-block__text" data-reveal="text">20 fake answers with one wrong value each: the check blocked 20 of 20.</p>
     </section>
     <section class="project-section container ai-block" aria-labelledby="limits">
       <h2 class="section-title" id="limits" data-reveal="text">Known limits</h2>
       <ul class="ai-limits">
         <li data-reveal="text">Only 15 test questions, written by me, with no holdout set.</li>
-        <li data-reveal="text">The guard can't catch a wrong conclusion drawn from real quotes.</li>
+        <li data-reveal="text">The check can't catch a wrong conclusion drawn from real quotes.</li>
       </ul>
     </section>
     <nav class="ai-more container" aria-label="How this was built">

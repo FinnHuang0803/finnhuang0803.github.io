@@ -282,7 +282,8 @@ document.querySelectorAll(".fig--video").forEach(fig => {
     }
     if (btn) {
       btn.classList.toggle("is-paused", held);
-      btn.setAttribute("aria-label", held ? "Play animation" : "Pause animation");
+      // AI pages name it a video (data-label-*); Ventari keeps "animation".
+      btn.setAttribute("aria-label", held ? (btn.dataset.labelPlay || "Play animation") : (btn.dataset.labelPause || "Pause animation"));
     }
   };
   if (btn) btn.addEventListener("click", () => { held = !held; sync(); });

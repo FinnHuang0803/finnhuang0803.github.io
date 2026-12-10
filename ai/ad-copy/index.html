@@ -71,6 +71,7 @@
       <div class="project-hero__body">
         <h1 class="project-hero__title" data-enter>Ad Copy Variants</h1>
         <p class="project-hero__intro" data-enter>Writes five Meta ad variants from one product brief. Each tests one idea, and a second AI call reviews them.</p>
+        <p class="project-hero__intro ai-hero__problem" data-enter>Hand-written variants usually drift, and nobody remembers what each one was meant to test.</p>
         <dl class="info-line" data-enter>
           <div><dt>Type</dt><dd>Internal tool, live</dd></div>
           <div><dt>Stack</dt><dd>LLM-as-a-judge · Structured output · Cloudflare Workers</dd></div>
@@ -85,7 +86,7 @@
           <video class="shot__video" muted loop playsinline preload="none" width="1920" height="1080" aria-label="Ad Copy Variants demo video">
             <source src="/ai/ad-copy/demo.mp4" type="video/mp4">
           </video>
-          <button class="video-toggle sq" data-squircle="12" type="button" aria-label="Pause animation">
+          <button class="video-toggle sq" data-squircle="12" type="button" aria-label="Pause video" data-label-play="Play video" data-label-pause="Pause video">
             <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
             <svg class="video-toggle__icon" viewBox="0 0 20 20" aria-hidden="true"><path class="video-toggle__pause" d="M7.5 5.5v9M12.5 5.5v9"/><path class="video-toggle__play" d="M7.5 5.2v9.6l7.4-4.8z"/></svg>
           </button>
@@ -111,7 +112,7 @@
         </table>
       </div>
       <p class="ai-block__text" data-reveal="text">A/B versions changed only the chosen element in 3 of 3 tests.</p>
-      <p class="ai-block__text" data-reveal="text">About US$0.004 per run at paid prices; testing ran on the free tier.</p>
+      <p class="ai-block__text" data-reveal="text">About US$0.004 per run at paid prices. Testing ran on the free tier.</p>
     </section>
     <section class="project-section container ai-block" aria-labelledby="limits">
       <h2 class="section-title" id="limits" data-reveal="text">Known limits</h2>

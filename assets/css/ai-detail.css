@@ -192,3 +192,6 @@
   .btn { transition: none; }
   .btn:active { transform: none; }
 }
+
+/* The problem sentence under the introduction (2026-12-10): same lead style, closer to it. */
+.project-hero__intro.ai-hero__problem { margin-top: 12px; }

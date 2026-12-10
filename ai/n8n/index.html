@@ -85,7 +85,7 @@
           <video class="shot__video" muted loop playsinline preload="none" width="1920" height="942" aria-label="n8n Automations demo video">
             <source src="/ai/n8n/demo.mp4" type="video/mp4">
           </video>
-          <button class="video-toggle sq" data-squircle="12" type="button" aria-label="Pause animation">
+          <button class="video-toggle sq" data-squircle="12" type="button" aria-label="Pause video" data-label-play="Play video" data-label-pause="Pause video">
             <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
             <svg class="video-toggle__icon" viewBox="0 0 20 20" aria-hidden="true"><path class="video-toggle__pause" d="M7.5 5.5v9M12.5 5.5v9"/><path class="video-toggle__play" d="M7.5 5.2v9.6l7.4-4.8z"/></svg>
           </button>
@@ -97,6 +97,7 @@
       <p class="ai-block__note" data-reveal="text">Runs locally, video only</p>
       <div class="ai-group-steps">
         <h3 class="ai-block__sub" data-reveal="text">Contact form triage</h3>
+        <p class="ai-block__text" data-reveal="text">Someone has to read every message just to decide who should handle it, and urgent complaints can wait behind sales pitches.</p>
         <ol class="ai-steps">
           <li class="ai-step" data-reveal="figure">
             <figure>
@@ -126,6 +127,7 @@
       </div>
       <div class="ai-group-steps">
         <h3 class="ai-block__sub" data-reveal="text">Weekly site report</h3>
+        <p class="ai-block__text" data-reveal="text">Opening GA4 every week is slow and easy to skip.</p>
         <ol class="ai-steps">
           <li class="ai-step" data-reveal="figure">
             <figure>
@@ -164,7 +166,7 @@
       <h2 class="section-title" id="limits" data-reveal="text">Known limits</h2>
       <ul class="ai-limits">
         <li data-reveal="text">10 test messages is small: 100% means no errors on these 10, not &quot;never wrong&quot;.</li>
-        <li data-reveal="text">Runs on my own computer, so the weekly report goes out only when n8n is running. A missed run is sent the next time it starts; after several weeks off, only the latest week is sent.</li>
+        <li data-reveal="text">Runs on my own computer, so the weekly report goes out only when n8n is running. A missed run is sent the next time it starts. After several weeks off, only the latest week is sent.</li>
       </ul>
     </section>
     <nav class="ai-more container" aria-label="How this was built">

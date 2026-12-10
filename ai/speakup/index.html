@@ -87,7 +87,7 @@
               <video class="shot__video" muted loop playsinline preload="none" width="1920" height="1080" aria-label="SpeakUp demo video">
                 <source src="/ai/speakup/demo.mp4" type="video/mp4">
               </video>
-              <button class="video-toggle sq" data-squircle="12" type="button" aria-label="Pause animation">
+              <button class="video-toggle sq" data-squircle="12" type="button" aria-label="Pause video" data-label-play="Play video" data-label-pause="Pause video">
                 <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
                 <svg class="video-toggle__icon" viewBox="0 0 20 20" aria-hidden="true"><path class="video-toggle__pause" d="M7.5 5.5v9M12.5 5.5v9"/><path class="video-toggle__play" d="M7.5 5.2v9.6l7.4-4.8z"/></svg>
               </button>
@@ -121,7 +121,7 @@
       <h2 class="section-title" id="problem" tabindex="-1" data-reveal="text">Problem</h2>
       <p class="ai-block__text" data-reveal="text">Before an English interview, job seekers have nowhere to practise out loud for that one interview. They go over their notes silently, then go blank halfway through their introduction.</p>
       <p class="ai-block__text" data-reveal="text">Tutors cost money and need booking, and practising with friends means making mistakes in front of people you know.</p>
-      <p class="ai-block__text" data-reveal="text">Other AI interview tools already write questions from a job post. What SpeakUp keeps is the way it gives feedback: no score and no answer written for you, just what you haven't said yet, explained in Chinese, and one English sentence you could say.</p>
+      <p class="ai-block__text" data-reveal="text">Other AI interview tools already write questions from a job post. SpeakUp's difference is the feedback. It gives no score and doesn't write your answer. It tells you in Chinese what you haven't said yet, then gives one English sentence you could say.</p>
     </section>
     <section class="project-section container ai-block ai-chapter" aria-labelledby="product-definition">
       <h2 class="section-title" id="product-definition" tabindex="-1" data-reveal="text">Product definition</h2>
@@ -156,7 +156,7 @@
           <div class="ai-phone sq" data-squircle="28"><img src="/ai/speakup/s03-questions-320.webp" srcset="/ai/speakup/s03-questions-320.webp 320w, /ai/speakup/s03-questions-640.webp 640w, /ai/speakup/s03-questions-960.webp 960w" sizes="(max-width: 767.98px) 260px, 320px" width="320" height="692" alt="Built app: questions screen" loading="lazy" decoding="async"><svg class="sq-shape" aria-hidden="true"><path class="ring"/></svg></div>
           <p class="step__label">Built app, replay</p>
         </div>
-        <figcaption class="ai-pair__note">Replay: saved real AI answers from an earlier run; the recording is simulated.</figcaption>
+        <figcaption class="ai-pair__note">Replay: saved real AI answers from an earlier run. The recording is simulated.</figcaption>
       </figure>
       <figure class="ai-pair" data-reveal="figure">
         <div class="ai-pair__item">
@@ -301,7 +301,7 @@
     <section class="project-section container ai-block ai-chapter" aria-labelledby="what-i-learned">
       <h2 class="section-title" id="what-i-learned" tabindex="-1" data-reveal="text">What I learned</h2>
       <ul class="ai-limits">
-        <li data-reveal="text">A failure needs a designed screen and a next step, not just an error message.</li>
+        <li data-reveal="text">A failure needs a designed screen and a next step. An error message alone doesn't help.</li>
         <li data-reveal="text">Measure before tuning. The feedback prompt never defined &quot;covered&quot;, so the AI counted naming a topic as covering it.</li>
         <li data-reveal="text">A fix has to pass the old tests too. I removed a prompt change for misheard words after it broke an injection test.</li>
         <li data-reveal="text">Numbers from my own testing prove that tracking works. They don't prove that anyone wants the product.</li>
