@@ -1,4 +1,4 @@
-/* 404 page (step 7, Jack: option A): one large line and the "All Work" link, centred on the
+/* 404 page (step 7, Finn: option A): one large line and the "All Work" link, centred on the
    first screen like the Work opening. Navigation bar and footer are the shared ones. */
 .notfound {
   min-height: calc(100vh - var(--nav-h));

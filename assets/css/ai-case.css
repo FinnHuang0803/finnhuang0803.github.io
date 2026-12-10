@@ -1,0 +1,113 @@
+/* SpeakUp case page (/ai/speakup/): first screen with the video, three numbers and chapter
+   jumps; mockup-vs-build pairs; interface tour. Rules: site-design-system.md §16.5, §5.2, §6. */
+
+/* ---------- First screen: header text, numbers and jumps beside the video (one column below
+   1024, where the video comes right after the header text so it is on the first screen).
+   DOM order = reading order on narrow screens: head, video, numbers, jumps. ---------- */
+.ai-case-hero__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  padding: 32px 0 24px;
+}
+.ai-case-hero__media { margin-top: 32px; }
+@media (min-width: 1024px) {
+  .ai-case-hero__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: "head media" "stats media" "jumps media";
+    column-gap: 64px;
+  }
+  .ai-case-hero__head { grid-area: head; }
+  .ai-case-hero__media { grid-area: media; align-self: center; margin-top: 0; }
+  .ai-case-stats { grid-area: stats; }
+  .ai-jumps { grid-area: jumps; }
+}
+.ai-case-hero .project-hero__intro { margin-top: 16px; }
+.ai-case-hero .info-line { margin-top: 32px; gap: 16px 40px; }
+.ai-case-hero .fig--video { width: 100%; }
+.ai-case-hero .ai-try { margin-top: 24px; }
+
+/* Three numbers: the /ai/ stats, smaller and left-aligned in the header column */
+.ai-case-stats {
+  max-width: none;
+  margin: 32px 0 0;
+  gap: 24px;
+}
+.ai-case-stats .ai-stat { flex-direction: column; }   /* numbers on one top line, labels below */
+.ai-case-stats .ai-stat__num { order: -1; }
+.ai-case-stats .ai-stat__num { margin: 0; font-size: clamp(32px, 2.7778vw, 40px); }
+
+/* ---------- Chapter jumps: Lab filter style (§6), first screen only, never fixed ---------- */
+.ai-jumps { margin-top: 32px; }
+.ai-jumps ul {
+  margin: 0 0 0 -14px;                   /* text lines up with the column; padding is for the hit area */
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.ai-jump {
+  position: relative;
+  display: grid;
+  padding: 6.5px 14px;
+  border-radius: 999px;
+  font-size: var(--nav-size);
+  line-height: var(--nav-lh);
+  font-weight: var(--nav-weight);
+  letter-spacing: var(--tracking-small);
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--spring-press-dur) var(--spring-press);
+}
+.ai-jump::after {                         /* taller hit area for fingers */
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+@media (hover: hover) { .ai-jump:hover { color: var(--ink); } }
+.ai-jump:active {
+  transform: scale(.96);
+  transition-duration: 120ms;
+  transition-timing-function: ease-out;
+}
+.ai-jump:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* A jump lands with the chapter heading clear of the fixed nav (site.css scroll-padding) plus 24px. */
+.ai-chapter .section-title { scroll-margin-top: 24px; }
+.ai-chapter .section-title:focus { outline: none; }
+
+/* ---------- Phone screens: smooth corners and a 1px line ---------- */
+.ai-phone { position: relative; border-radius: 28px; }
+.ai-phone img { display: block; width: 100%; height: auto; }
+.ai-phone > svg.sq-shape .ring { stroke: var(--line); stroke-width: 2; }
+.ai-phone__tag { left: auto; right: 12px; top: 12px; z-index: 1; }
+
+/* ---------- Mockup and build, side by side ---------- */
+.ai-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, var(--phone-w)));
+  justify-content: center;
+  gap: 0 clamp(16px, 5.5556vw, 80px);
+}
+.ai-pair__item { min-width: 0; display: flex; flex-direction: column; }
+.ai-pair__item .step__label { width: auto; text-align: center; }
+.ai-pair__note {
+  grid-column: 1 / -1;
+  margin-top: 16px;
+  text-align: center;
+  font-size: var(--meta-size);
+  line-height: var(--meta-lh);
+  font-weight: var(--meta-weight);
+  letter-spacing: var(--tracking-small);
+  color: var(--ink-3);
+}
+
+/* ---------- Interface tour: rows of phones, one numbered note under each ---------- */
+.ai-tour .step .notes { margin-top: 16px; }
+
+/* ---------- Landing page design vs build ---------- */
+.ai-landing { width: 100%; max-width: 560px; align-self: center; }

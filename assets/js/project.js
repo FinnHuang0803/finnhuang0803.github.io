@@ -258,7 +258,7 @@ document.querySelectorAll(".fig--video").forEach(fig => {
   video.muted = true;
   let visible = false;
   let held = reduceMotion.matches;          // paused by the visitor (or by reduced motion)
-  // The poster is the frame at data-start (the home screen fully shown, approved by Jack), so
+  // The poster is the frame at data-start (the home screen fully shown, approved by Finn), so
   // the first play starts there instead of jumping to the dark intro; later loops play it all.
   const start = parseFloat(video.dataset.start) || 0;
   let begun = false;

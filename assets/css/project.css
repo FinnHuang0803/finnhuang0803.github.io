@@ -573,7 +573,7 @@ figure { margin: 0; }
 /* ---------- Exploded view + notes (manhole cover): the image at full content width; from 900
    wide the notes sit in the image's empty right side, each lined up with its marker. ---------- */
 .fig--exploded { position: relative; width: 100%; max-width: 1200px; }
-/* The render sits on a light panel in both modes (Jack, step 4): manhole card tint #ECDFDA,
+/* The render sits on a light panel in both modes (Finn, step 4): manhole card tint #ECDFDA,
    radius 16 squircle. The panel stays light in dark mode, so what sits on it (markers, and the
    notes when they are beside the parts) uses the light-mode colours. */
 .exploded__panel {

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Q&amp;A | Finn Huang</title>
+<!-- Opt in to the page transition before anything else loads, so Chrome always sees it (§4.2). -->
+<style>@view-transition { navigation: auto; }</style>
+<meta name="description" content="Answers questions about my design spec and shows the exact lines it used. If a quote or value can't be found in the spec, the answer is hidden.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RAG Q&amp;A | Finn Huang">
+<meta property="og:description" content="Answers questions about my design spec and shows the exact lines it used. If a quote or value can't be found in the spec, the answer is hidden.">
+<meta property="og:url" content="https://finnhuang0803.github.io/ai/rag/">
+<meta property="og:image" content="https://finnhuang0803.github.io/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://finnhuang0803.github.io/share-card.png">
+<script src="/assets/js/theme-init.js"></script>
+<script src="/assets/js/transition.js"></script>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="/assets/fonts/cal-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/transition.css">
+<link rel="stylesheet" href="/assets/css/project.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+<link rel="stylesheet" href="/assets/css/ai-detail.css">
+<script type="module" src="/assets/js/site.js"></script>
+<script type="module" src="/assets/js/project.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navigation bar: identical on every page; only aria-current moves. -->
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a class="site-nav__name" href="/">Finn Huang</a>
+      <nav aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="/">Work</a></li>
+          <li><a class="site-nav__link" href="/ai/" aria-current="page">AI</a></li>
+          <li><a class="site-nav__link" href="/lab/">Lab</a></li>
+          <li><a class="site-nav__link" href="/about/">About</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle sq" data-squircle="12" type="button" aria-label="Switch theme">
+        <svg class="sq-shape" aria-hidden="true"><path class="hover"/><path class="ring"/></svg>
+        <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="theme-toggle-mask" maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
+            <rect x="-4" y="-4" width="32" height="32" fill="#fff"/>
+            <circle class="theme-toggle__cut" cx="17.2" cy="7.6" r="7.4" fill="#000"/>
+          </mask>
+          <g mask="url(#theme-toggle-mask)"><circle class="theme-toggle__disc" cx="12" cy="12" r="5"/></g>
+          <path class="theme-toggle__rays" d="M12 1.8v2M12 20.2v2M1.8 12h2M20.2 12h2M4.79 4.79l1.41 1.41M17.8 17.8l1.41 1.41M4.79 19.21l1.41-1.41M17.8 6.2l1.41-1.41"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page project ai-detail">
+    <header class="project-hero container">
+      <a class="back-link" href="/ai/" data-enter>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9.5 5l-5 5 5 5"/></svg>
+        All AI work
+      </a>
+      <div class="project-hero__body">
+        <h1 class="project-hero__title" data-enter>RAG Q&amp;A</h1>
+        <p class="project-hero__intro" data-enter>Answers questions about my design spec and shows the exact lines it used. If a quote or value can't be found in the spec, the answer is hidden.</p>
+        <dl class="info-line" data-enter>
+          <div><dt>Type</dt><dd>Internal tool, RAG</dd></div>
+          <div><dt>Stack</dt><dd>Workers AI · Vectorize · Structured output</dd></div>
+          <div><dt>Result</dt><dd>13 of 15 answers right, 0 made up</dd></div>
+        </dl>
+      </div>
+    </header>
+    <section class="project-section container" aria-label="Demo video">
+      <figure class="fig fig--large fig--video" data-reveal="figure">
+        <div class="shot sq" data-squircle="16">
+          <img class="shot__poster" src="/ai/rag/demo-poster-1200.webp" srcset="/ai/rag/demo-poster-1200.webp 1200w, /ai/rag/demo-poster-1280.webp 1280w" sizes="(min-width: 1280px) 1200px, (min-width: 800px) calc(100vw - 80px), calc(100vw - 40px)" width="1280" height="800" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <video class="shot__video" muted loop playsinline preload="none" width="1280" height="800" aria-label="RAG Q&amp;A demo video">
+            <source src="/ai/rag/demo.mp4" type="video/mp4">
+          </video>
+          <button class="video-toggle sq" data-squircle="12" type="button" aria-label="Pause animation">
+            <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
+            <svg class="video-toggle__icon" viewBox="0 0 20 20" aria-hidden="true"><path class="video-toggle__pause" d="M7.5 5.5v9M12.5 5.5v9"/><path class="video-toggle__play" d="M7.5 5.2v9.6l7.4-4.8z"/></svg>
+          </button>
+        </div>
+      </figure>
+    </section>
+    <section class="project-section container ai-block" aria-labelledby="what">
+      <h2 class="section-title" id="what" data-reveal="text">What it does</h2>
+      <p class="ai-block__note" data-reveal="text">Runs locally, video only</p>
+      <div class="ai-group-steps">
+        <ol class="ai-steps">
+          <li class="ai-step" data-reveal="figure">
+            <figure>
+              <div class="ai-step__shot sq" data-squircle="12">
+                <img src="/ai/rag/step-1-800.webp" srcset="/ai/rag/step-1-800.webp 800w" sizes="(min-width: 1280px) 384px, (min-width: 900px) calc((100vw - 2 * var(--gutter) - 64px) / 3), calc(100vw - 2 * var(--gutter))" alt="" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="ai-step__text"><span class="ai-step__num" aria-hidden="true">1</span><span>It finds the three sections of the spec closest to the question.</span></figcaption>
+            </figure>
+          </li>
+          <li class="ai-step" data-reveal="figure">
+            <figure>
+              <div class="ai-step__shot sq" data-squircle="12">
+                <img src="/ai/rag/step-2-800.webp" srcset="/ai/rag/step-2-800.webp 800w" sizes="(min-width: 1280px) 384px, (min-width: 900px) calc((100vw - 2 * var(--gutter) - 64px) / 3), calc(100vw - 2 * var(--gutter))" alt="" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="ai-step__text"><span class="ai-step__num" aria-hidden="true">2</span><span>A small model answers only from those sections and quotes them.</span></figcaption>
+            </figure>
+          </li>
+          <li class="ai-step" data-reveal="figure">
+            <figure>
+              <div class="ai-step__shot sq" data-squircle="12">
+                <img src="/ai/rag/step-3-800.webp" srcset="/ai/rag/step-3-800.webp 800w" sizes="(min-width: 1280px) 384px, (min-width: 900px) calc((100vw - 2 * var(--gutter) - 64px) / 3), calc(100vw - 2 * var(--gutter))" alt="" loading="lazy" decoding="async">
+                <span class="ai-step__tag">Simulated</span>
+              </div>
+              <figcaption class="ai-step__text"><span class="ai-step__num" aria-hidden="true">3</span><span>Code checks every quote and value against the spec. If one is missing, the answer is not shown.</span></figcaption>
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="project-section container ai-block" aria-labelledby="verified">
+      <h2 class="section-title" id="verified" data-reveal="text">How it was verified</h2>
+      <div class="ai-table-wrap" data-reveal="text" tabindex="0" role="region" aria-label="Results table">
+        <table class="ai-table">
+          <thead><tr><th aria-hidden="true"></th><th class="num">RAG</th><th class="num">Whole document</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Correct (of 15)</th><td class="num"><strong>13</strong></td><td class="num">12</td></tr>
+            <tr><th scope="row">Made up</th><td class="num"><strong>0</strong></td><td class="num">1</td></tr>
+            <tr><th scope="row">Input tokens per call</th><td class="num"><strong>3,228</strong></td><td class="num">27,794</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ai-block__text" data-reveal="text">20 fake answers with one wrong value each: the guard blocked 20 of 20.</p>
+    </section>
+    <section class="project-section container ai-block" aria-labelledby="limits">
+      <h2 class="section-title" id="limits" data-reveal="text">Known limits</h2>
+      <ul class="ai-limits">
+        <li data-reveal="text">Only 15 test questions, written by me, with no holdout set.</li>
+        <li data-reveal="text">The guard can't catch a wrong conclusion drawn from real quotes.</li>
+      </ul>
+    </section>
+    <nav class="ai-more container" aria-label="How this was built">
+      <a class="ai-more__link" href="/ai/how-i-build/">How this was built →</a>
+    </nav>
+  </main>
+
+  <!-- Footer: identical on every page. -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__credit">Finn Huang · Made with Claude Code</p>
+      <ul class="site-footer__links">
+        <li><a class="site-footer__link" href="https://www.linkedin.com/in/finn-huang-227323421" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a class="site-footer__link" href="https://www.behance.net/huangjack2" target="_blank" rel="noopener">Behance</a></li>
+        <li><a class="site-footer__link" href="/Finn-Huang-Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+        <li><a class="site-footer__link" href="/Finn-Huang-Resume-zh.pdf" target="_blank" rel="noopener" lang="zh-Hant">中文履歷</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

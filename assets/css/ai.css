@@ -1,0 +1,108 @@
+/* AI work (/ai/): first screen, the two card groups and the SpeakUp wide card.
+   Rules: site-design-system.md §16.2, §16.3; the cards themselves come from home.css (§4.2). */
+
+/* ---------- First screen: title, subtitle, opening line, three numbers (§16.2) ---------- */
+.ai-intro {
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
+  display: grid;
+  align-items: center;
+  padding-block: 48px;
+  text-align: center;
+}
+.ai-title {
+  font-family: var(--font-display);
+  font-size: var(--hero-size);
+  line-height: var(--hero-lh);
+  font-weight: 400;
+  letter-spacing: var(--tracking-display);
+  color: var(--ink);
+}
+.ai-sub {
+  margin-top: 16px;
+  font-size: var(--meta-size);
+  line-height: var(--meta-lh);
+  font-weight: var(--meta-weight-strong);
+  letter-spacing: var(--tracking-small);
+  color: var(--ink-2);
+}
+.ai-lead {
+  max-width: 36em;
+  margin: clamp(32px, 3.3333vw, 48px) auto 0;
+  font-size: var(--lead-size);
+  line-height: var(--lead-lh);
+  font-weight: var(--lead-weight);
+  letter-spacing: var(--tracking-text);
+  color: var(--ink);
+  text-wrap: balance;
+}
+.ai-stats {
+  max-width: 880px;
+  margin: clamp(48px, 5vw, 72px) auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+.ai-stat { display: flex; flex-direction: column-reverse; gap: 8px; }
+.ai-stat__num {
+  font-family: var(--font-display);
+  font-size: var(--h2-major-size);
+  line-height: var(--heading-lh);
+  font-weight: 400;
+  letter-spacing: var(--tracking-display);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ai-stat__label {
+  font-size: var(--meta-size);
+  line-height: var(--meta-lh);
+  font-weight: var(--meta-weight);
+  letter-spacing: var(--tracking-small);
+  color: var(--ink-2);
+}
+@media (max-width: 599.98px) {
+  .ai-stats { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
+/* ---------- Groups: a small label above each grid (Inter 15, 450, --ink-3, like the
+   Skills group labels on About; no orange) ---------- */
+.ai-group + .ai-group { margin-top: clamp(64px, 6.6667vw, 96px); }
+.ai-group__label {
+  margin-bottom: 16px;
+  font-size: var(--meta-size);
+  line-height: var(--meta-lh);
+  font-weight: var(--meta-weight-strong);
+  letter-spacing: var(--tracking-small);
+  color: var(--ink-3);
+}
+
+/* ---------- SpeakUp wide card (§16.2): spans the row; video at 16:9. From 1024 wide the
+   video takes the left two thirds and the text sits on the right, vertically centred;
+   narrower (two columns or one) the video is on top and the text below. ---------- */
+.card-cell--wide { grid-column: 1 / -1; }
+.card-cell--wide .card__cover { aspect-ratio: 16 / 9; }
+@media (min-width: 1024px) {
+  .card-cell--wide .card__body { flex-direction: row; }
+  .card-cell--wide .card__cover { width: 66.6667%; align-self: flex-start; }
+  .card-cell--wide .card__fade { display: none; }
+  .card-cell--wide .card__text { justify-content: center; padding: 32px 40px; }
+}
+
+/* ---------- Link to How I build, at the bottom (§16.2) ---------- */
+.ai-more {
+  padding-block: var(--section-gap);
+  text-align: center;
+}
+.ai-more__link {
+  font-size: var(--lead-size);
+  line-height: var(--lead-lh);
+  font-weight: var(--emphasis-weight);
+  letter-spacing: var(--tracking-text);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  border-radius: 4px;
+}
+.ai-more__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }

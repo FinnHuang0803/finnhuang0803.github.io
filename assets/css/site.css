@@ -329,10 +329,14 @@ html.pe [data-page-enter] { opacity: 0; }
   .site-nav__link { padding-inline: 10px; }
   .theme-toggle { margin-left: 0; }
 }
-/* Guard for very small phones (under 360 wide), so the bar never overflows. */
-@media (max-width: 359.98px) {
-  :root { --gutter: 16px; --name-size: 20px; }
+/* Four nav items on phones (§2, task 13 D14): at 400px and narrower the name drops to 20px and
+   each item's sides to 8px; under 360 the gutter also drops to 16px. Checked: no overflow at 360. */
+@media (max-width: 400px) {
+  :root { --name-size: 20px; }
   .site-nav__link { padding-inline: 8px; }
+}
+@media (max-width: 359.98px) {
+  :root { --gutter: 16px; }
 }
 
 /* ---------- Reduce motion: no morph travel or press scale, a short fade instead ---------- */

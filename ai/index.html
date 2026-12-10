@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI work | Finn Huang</title>
+<!-- Opt in to the page transition before anything else loads, so Chrome always sees it (§4.2). -->
+<style>@view-transition { navigation: auto; }</style>
+<meta name="description" content="One AI product and four AI tools by Finn, UI/UX designer.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI work | Finn Huang">
+<meta property="og:description" content="One AI product and four AI tools by Finn, UI/UX designer.">
+<meta property="og:url" content="https://finnhuang0803.github.io/ai/">
+<meta property="og:image" content="https://finnhuang0803.github.io/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://finnhuang0803.github.io/share-card.png">
+<script src="/assets/js/theme-init.js"></script>
+<script src="/assets/js/transition.js"></script>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="/assets/fonts/cal-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/transition.css">
+<link rel="stylesheet" href="/assets/css/home.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+<link rel="preload" href="/content/ai.json" as="fetch" crossorigin>
+<script type="module" src="/assets/js/site.js"></script>
+<script type="module" src="/assets/js/ai.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navigation bar: identical on every page; only aria-current moves. -->
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a class="site-nav__name" href="/">Finn Huang</a>
+      <nav aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="/">Work</a></li>
+          <li><a class="site-nav__link" href="/ai/" aria-current="page">AI</a></li>
+          <li><a class="site-nav__link" href="/lab/">Lab</a></li>
+          <li><a class="site-nav__link" href="/about/">About</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle sq" data-squircle="12" type="button" aria-label="Switch theme">
+        <svg class="sq-shape" aria-hidden="true"><path class="hover"/><path class="ring"/></svg>
+        <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="theme-toggle-mask" maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
+            <rect x="-4" y="-4" width="32" height="32" fill="#fff"/>
+            <circle class="theme-toggle__cut" cx="17.2" cy="7.6" r="7.4" fill="#000"/>
+          </mask>
+          <g mask="url(#theme-toggle-mask)"><circle class="theme-toggle__disc" cx="12" cy="12" r="5"/></g>
+          <path class="theme-toggle__rays" d="M12 1.8v2M12 20.2v2M1.8 12h2M20.2 12h2M4.79 4.79l1.41 1.41M17.8 17.8l1.41 1.41M4.79 19.21l1.41-1.41M17.8 6.2l1.41-1.41"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page ai">
+    <!-- First screen (§16.2): title, subtitle, opening line and three numbers. Sources in §16.2. -->
+    <section class="ai-intro" aria-labelledby="ai-title">
+      <div class="container ai-intro__inner">
+        <h1 class="ai-title" id="ai-title" data-page-enter>AI work</h1>
+        <p class="ai-sub" data-page-enter>One product and four tools I built with AI.</p>
+        <p class="ai-lead" data-page-enter>I write the spec and the test cases. AI writes most of the code.</p>
+        <dl class="ai-stats" data-page-enter>
+          <div class="ai-stat"><dt class="ai-stat__label">failure tests passed</dt><dd class="ai-stat__num">15/15</dd></div>
+          <div class="ai-stat"><dt class="ai-stat__label">planted issues found</dt><dd class="ai-stat__num">30/30</dd></div>
+          <div class="ai-stat"><dt class="ai-stat__label">answers right, 0 made up</dt><dd class="ai-stat__num">13/15</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Cards (§16.2, §16.3), built from /content/ai.json by the same code as Home's. -->
+    <div class="ai-works" data-ai-works>
+      <section class="ai-group" aria-labelledby="ai-product">
+        <div class="container">
+          <h2 class="ai-group__label" id="ai-product">Product</h2>
+          <ul class="card-grid" data-ai-group="product"></ul>
+        </div>
+      </section>
+      <section class="ai-group" aria-labelledby="ai-internal">
+        <div class="container">
+          <h2 class="ai-group__label" id="ai-internal">Internal tools</h2>
+          <ul class="card-grid" data-ai-group="internal"></ul>
+        </div>
+      </section>
+    </div>
+
+    <div class="container ai-more">
+      <a class="ai-more__link" href="/ai/how-i-build/">How I build <span aria-hidden="true">→</span></a>
+    </div>
+
+    <!-- The "View" magnifier that replaces the cursor over a card. -->
+    <div class="view-cursor" aria-hidden="true"><div class="view-cursor__glass"><span class="view-cursor__handle"></span><span class="view-cursor__lens">View</span></div></div>
+  </main>
+
+  <!-- Footer: identical on every page. -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__credit">Finn Huang · Made with Claude Code</p>
+      <ul class="site-footer__links">
+        <li><a class="site-footer__link" href="https://www.linkedin.com/in/finn-huang-227323421" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a class="site-footer__link" href="https://www.behance.net/huangjack2" target="_blank" rel="noopener">Behance</a></li>
+        <li><a class="site-footer__link" href="/Finn-Huang-Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+        <li><a class="site-footer__link" href="/Finn-Huang-Resume-zh.pdf" target="_blank" rel="noopener" lang="zh-Hant">中文履歷</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

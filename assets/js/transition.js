@@ -20,14 +20,22 @@
 // opening, a page-colour circle stands in for the still-empty project page and shrinks.
 // The Forward button into a project also uses the browser transition, from the card.
 // The name in the nav (and the other nav links) never use the circle: Home opens at the top.
+// The AI section (§16) works the same way: /ai/ plays Home's part and /ai/<id>/ a project's
+// (How I build, /ai/how-i-build/, is not a card page); its handshake keys are its own.
 (function () {
   "use strict";
-  var KEY = "pt", HOME_KEY = "pt-home", FRESH = 8000, NAV_H = 64;
+  var AI = /^\/ai(\/|$)/.test(location.pathname);
+  var HOME = AI ? "/ai/" : "/", PREFIX = AI ? "/ai/" : "/work/";
+  var CARD_RE = AI ? /^\/ai\/([^/]+)\/?/ : /^\/work\/([^/]+)\/?/;
+  var KEY = AI ? "pt-ai" : "pt", HOME_KEY = AI ? "pt-ai-home" : "pt-home", FRESH = 8000, NAV_H = 64;
   var html = document.documentElement;
-  var isHomePath = function (p) { return p === "/" || p === "/index.html"; };
+  var isHomePath = function (p) { return p === HOME || p === HOME + "index.html"; };
+  var cardId = function (p) {
+    var m = p.match(CARD_RE);
+    return m && m[1] !== "how-i-build" && m[1] !== "index.html" ? m[1] : null;
+  };
   var isHome = isHomePath(location.pathname);
-  var match = location.pathname.match(/^\/work\/([^/]+)\/?/);
-  var projectId = match ? match[1] : null;
+  var projectId = cardId(location.pathname);
   var reduce = matchMedia("(prefers-reduced-motion: reduce)");
   var hasReveal = "onpagereveal" in window;
 
@@ -75,6 +83,9 @@
   var api = window.pageTransition = { returning: null, revealed: null, placeHome: function () {}, go: function () {} };
   var resolveRevealed;
   api.revealed = new Promise(function (r) { resolveRevealed = r; });
+  // How I build (/ai/how-i-build/) is neither: its entrance plays at once, and opening or
+  // leaving it never uses the circle (§16.9).
+  if (!projectId && !isHome) resolveRevealed();
 
   // =====================================================================
   // Project page
@@ -164,6 +175,45 @@
     try { if (history.state && history.state.pt === "open") history.replaceState(null, ""); } catch (e) {}
 
     var ret = null;               // state of the return being played
+
+    // AI only: How I build is not a card, so a return from it has no circle; /ai/ simply
+    // comes back where the visitor left it (§16.9). The place is kept for the session.
+    var HOWTO = "/ai/how-i-build/", HOWTO_KEY = "pt-ai-howto";
+    if (AI) {
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest("a");
+        if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (new URL(a.href, location.href).pathname !== HOWTO) return;
+        try { sessionStorage.setItem(HOWTO_KEY, String(Math.round(scrollY))); } catch (err) {}
+      }, true);
+      var fromHowto = (function () {
+        try {
+          var nav = performance.getEntriesByType("navigation")[0];
+          if (!nav || nav.type !== "back_forward") return false;
+          if (window.navigation && navigation.entries && navigation.currentEntry) {
+            var next = navigation.entries()[navigation.currentEntry.index + 1];
+            return !!(next && next.url && new URL(next.url).pathname === HOWTO);
+          }
+          return true;
+        } catch (err) { return false; }
+      })();
+      var howtoY = null;
+      try { howtoY = fromHowto ? parseInt(sessionStorage.getItem(HOWTO_KEY), 10) : null; } catch (err) {}
+      if (howtoY != null && !isNaN(howtoY) && howtoY > 0) {
+        // Stay hidden until the cards are in and the page is tall enough, then jump there.
+        html.classList.add("pt-placing");
+        var t0 = Date.now();
+        (function place() {
+          var max = document.documentElement.scrollHeight - innerHeight;
+          if (max >= howtoY || Date.now() - t0 > 1500) {
+            scrollTo({ top: Math.min(howtoY, Math.max(0, max)), left: 0, behavior: "instant" });
+            html.classList.remove("pt-placing");
+            return;
+          }
+          requestAnimationFrame(place);
+        })();
+      }
+    }
     var peek = get(KEY);
     if (peek && peek.kind === "return") { api.returning = { id: peek.id }; hideUntilPlaced(hasReveal); }
     if (!hasReveal) drop(KEY);
@@ -309,16 +359,16 @@
       if (!vt) return;
       var st = get(KEY);
       var dest = e.activation && e.activation.entry && e.activation.entry.url ? new URL(e.activation.entry.url) : null;
-      var m = dest && dest.origin === location.origin && dest.pathname.match(/^\/work\/([^/]+)\/?/);
+      var m = dest && dest.origin === location.origin && cardId(dest.pathname);
       if (st && st.kind === "opened") { skip(vt); return; }          // the circle was drawn here already
-      if (st && st.kind === "open" && (!dest || (m && m[1] === st.id))) return;
+      if (st && st.kind === "open" && (!dest || (m && m === st.id))) return;
       if (m && (!st || st.kind !== "nav")) {
         // Forward button back into a project: grow from its card's centre.
-        var card = document.querySelector('.card[href="/work/' + m[1] + '/"]');
+        var card = document.querySelector('.card[href="' + PREFIX + m + '/"]');
         if (card) {
           var b = card.getBoundingClientRect();
-          put(KEY, { kind: "open", id: m[1], x: b.left + b.width / 2, y: b.top + b.height / 2 });
-          put(HOME_KEY, { id: m[1], y: scrollY });
+          put(KEY, { kind: "open", id: m, x: b.left + b.width / 2, y: b.top + b.height / 2 });
+          put(HOME_KEY, { id: m, y: scrollY });
           return;
         }
       }
@@ -329,7 +379,7 @@
       var a = e.target.closest && e.target.closest("a");
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if (a.closest(".site-nav")) { put(KEY, { kind: "nav" }); return; }
-      var m = a.classList.contains("card") && a.getAttribute("href").match(/^\/work\/([^/]+)\/?/);
+      var m = a.classList.contains("card") && cardId(a.getAttribute("href"));
       if (!m) return;
       e.preventDefault();
       // Further clicks while the project is opening (a double-click) are ignored.
@@ -339,7 +389,7 @@
         var b = (a.closest(".card-cell") || a).getBoundingClientRect();
         x = b.left + b.width / 2; y = b.top + b.height / 2;
       }
-      openCard(m[1], a.href, x, y, true);
+      openCard(m, a.href, x, y, true);
     }, true);
 
     // ---------- Opening a project (card → project) ----------
@@ -377,7 +427,7 @@
     if (canPrerender) {
       var early = document.createElement("script");
       early.type = "speculationrules";
-      early.textContent = JSON.stringify({ prerender: [{ where: { href_matches: "/work/*" }, eagerness: "moderate" }] });
+      early.textContent = JSON.stringify({ prerender: [{ where: { href_matches: PREFIX + "*" }, eagerness: "moderate" }] });
       document.head.appendChild(early);
       // Keyboard: a focused card is prepared too (the rule above only reacts to the pointer).
       document.addEventListener("focusin", function (e) {
@@ -427,9 +477,9 @@
       var s = e.state;
       if (s && s.pt === "open") {
         // Forward into an opening that Back had cancelled: play it again from the card.
-        var a = document.querySelector('.card[href="/work/' + s.id + '/"]');
+        var a = document.querySelector('.card[href="' + PREFIX + s.id + '/"]');
         var b = a ? (a.closest(".card-cell") || a).getBoundingClientRect() : null;
-        openCard(s.id, "/work/" + s.id + "/", b ? b.left + b.width / 2 : innerWidth / 2, b ? b.top + b.height / 2 : innerHeight / 2, false);
+        openCard(s.id, PREFIX + s.id + "/", b ? b.left + b.width / 2 : innerWidth / 2, b ? b.top + b.height / 2 : innerHeight / 2, false);
       }
     });
   }

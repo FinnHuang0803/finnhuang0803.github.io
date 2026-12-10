@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I build | Finn Huang</title>
+<!-- Opt in to the page transition before anything else loads, so Chrome always sees it (§4.2). -->
+<style>@view-transition { navigation: auto; }</style>
+<meta name="description" content="The process behind Finn's AI work, shown on SpeakUp.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How I build | Finn Huang">
+<meta property="og:description" content="The process behind Finn's AI work, shown on SpeakUp.">
+<meta property="og:url" content="https://finnhuang0803.github.io/ai/how-i-build/">
+<meta property="og:image" content="https://finnhuang0803.github.io/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://finnhuang0803.github.io/share-card.png">
+<script src="/assets/js/theme-init.js"></script>
+<script src="/assets/js/transition.js"></script>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="/assets/fonts/cal-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/transition.css">
+<link rel="stylesheet" href="/assets/css/project.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+<link rel="stylesheet" href="/assets/css/ai-detail.css">
+<link rel="stylesheet" href="/assets/css/ai-howto.css">
+<script type="module" src="/assets/js/site.js"></script>
+<script type="module" src="/assets/js/project.js"></script>
+<script src="/assets/js/ai-howto.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navigation bar: identical on every page; only aria-current moves. -->
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a class="site-nav__name" href="/">Finn Huang</a>
+      <nav aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="/">Work</a></li>
+          <li><a class="site-nav__link" href="/ai/" aria-current="page">AI</a></li>
+          <li><a class="site-nav__link" href="/lab/">Lab</a></li>
+          <li><a class="site-nav__link" href="/about/">About</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle sq" data-squircle="12" type="button" aria-label="Switch theme">
+        <svg class="sq-shape" aria-hidden="true"><path class="hover"/><path class="ring"/></svg>
+        <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="theme-toggle-mask" maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
+            <rect x="-4" y="-4" width="32" height="32" fill="#fff"/>
+            <circle class="theme-toggle__cut" cx="17.2" cy="7.6" r="7.4" fill="#000"/>
+          </mask>
+          <g mask="url(#theme-toggle-mask)"><circle class="theme-toggle__disc" cx="12" cy="12" r="5"/></g>
+          <path class="theme-toggle__rays" d="M12 1.8v2M12 20.2v2M1.8 12h2M20.2 12h2M4.79 4.79l1.41 1.41M17.8 17.8l1.41 1.41M4.79 19.21l1.41-1.41M17.8 6.2l1.41-1.41"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page project ai-detail ai-howto">
+    <header class="project-hero container howto-hero">
+      <a class="back-link" href="/ai/" data-enter>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9.5 5l-5 5 5 5"/></svg>
+        All AI work
+      </a>
+      <div class="project-hero__body">
+        <h1 class="project-hero__title" data-enter>How I build</h1>
+        <p class="project-hero__intro" data-enter>Every project in the AI section follows this process. SpeakUp is the example, because it went through all five stages. The table at the end shows the evidence for each project, including where it is missing.</p>
+        <ol class="howto-flow" aria-label="Five stages" data-enter>
+          <li class="howto-flow__step sq" data-squircle="12"><svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg><span class="howto-flow__name">Define</span></li>
+          <li class="howto-flow__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 7l5 5-5 5"/></svg></li>
+          <li class="howto-flow__step sq" data-squircle="12"><svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg><span class="howto-flow__name">Write the spec</span></li>
+          <li class="howto-flow__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 7l5 5-5 5"/></svg></li>
+          <li class="howto-flow__step sq" data-squircle="12"><svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg><span class="howto-flow__name">Hand to AI to build</span></li>
+          <li class="howto-flow__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 7l5 5-5 5"/></svg></li>
+          <li class="howto-flow__step sq" data-squircle="12"><svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg><span class="howto-flow__name">Verify with evals</span></li>
+          <li class="howto-flow__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 7l5 5-5 5"/></svg></li>
+          <li class="howto-flow__step sq" data-squircle="12"><svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg><span class="howto-flow__name">Ship</span></li>
+        </ol>
+      </div>
+    </header>
+    <section class="project-section container ai-block howto-stage" aria-labelledby="define">
+      <h2 class="section-title" id="define" data-reveal="text">Define</h2>
+      <div class="howto-excerpts">
+        <figure class="howto-excerpt sq" data-squircle="16" data-reveal="text">
+          <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
+          <figcaption class="howto-excerpt__source">task-07/product-definition.md, the 30-second pitch</figcaption>
+          <blockquote class="howto-excerpt__quote" lang="zh-Hant-TW"><p class="howto-excerpt__text">SpeakUp 幫下週有英文面試的求職者，針對那一場面試開口演練。貼上職缺，AI 出 5 題，你用說的回答，每題拿到重點和一句更好的說法。這次不做發音評分、其他情境和付費功能：面試官看的是內容和流暢度，加其他情境就和通用口說 App 正面競爭，而且要先驗證有沒有人要。成功看每週完成模擬面試的人數。</p></blockquote>
+          <div class="howto-excerpt__translation">
+            <p class="howto-excerpt__label">Translated from Chinese</p>
+          <p class="howto-excerpt__text">SpeakUp helps job seekers with an English interview next week practise out loud for that one interview. Paste a job post, the AI writes 5 questions, you answer by speaking, and each answer gets its key points and one better way to say it. Not this time: pronunciation scores, other situations and paid features. Interviewers listen for content and fluency; other situations would compete head-on with general speaking apps; and first we need to find out whether anyone wants it. Success is the number of people who finish a mock interview each week.</p>
+          </div>
+        </figure>
+      </div>
+    </section>
+    <section class="project-section container ai-block howto-stage" aria-labelledby="spec">
+      <h2 class="section-title" id="spec" data-reveal="text">Write the spec</h2>
+      <div class="howto-excerpts">
+        <figure class="howto-excerpt sq" data-squircle="16" data-reveal="text">
+          <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
+          <figcaption class="howto-excerpt__source">task-08/brief.md, the rules that cannot be broken</figcaption>
+          <blockquote class="howto-excerpt__quote" lang="zh-Hant-TW"><ul class="howto-excerpt__list"><li>SpeakUp 是<strong>不公開的概念作品</strong>，像課堂作業一樣只放在作品集。</li><li><strong>不收集任何真人資料</strong>。部署出去的頁面不能把 email 送到任何地方，也不能寫進 log。</li><li><strong>不讓搜尋引擎收錄</strong>，也不主動分享網址。</li></ul></blockquote>
+          <div class="howto-excerpt__translation">
+            <p class="howto-excerpt__label">Translated from Chinese</p>
+          <p class="howto-excerpt__text">SpeakUp is a private concept project, kept in the portfolio like a class assignment.</p>
+          <p class="howto-excerpt__text">No real person's data is collected. The deployed page may not send an email address anywhere, or write it to a log.</p>
+          <p class="howto-excerpt__text">Search engines may not index it, and the address is not shared.</p>
+          </div>
+        </figure>
+        <figure class="howto-excerpt sq" data-squircle="16" data-reveal="text">
+          <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
+          <figcaption class="howto-excerpt__source">task-09/handoff.md, notes for the build session</figcaption>
+          <blockquote class="howto-excerpt__quote" lang="zh-Hant-TW"><p class="howto-excerpt__text">5. 備用方案：AI 失敗或超過 10 秒時，使用者仍然可以手動完成。</p></blockquote>
+          <div class="howto-excerpt__translation">
+            <p class="howto-excerpt__label">Translated from Chinese</p>
+          <p class="howto-excerpt__text">5. Fallback: when the AI fails or takes more than 10 seconds, the user can still finish by hand.</p>
+          </div>
+        </figure>
+        <figure class="howto-excerpt sq" data-squircle="16" data-reveal="text">
+          <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
+          <figcaption class="howto-excerpt__source">CLAUDE.md, the rules for every session in my course folder</figcaption>
+          <blockquote class="howto-excerpt__quote"><p class="howto-excerpt__text">1. Never put an API key in code, files, commits or chat. Read keys only from environment variables or Cloudflare secrets. If a key is needed, tell Finn the exact secret name and the steps to set it himself.</p></blockquote>
+        </figure>
+      </div>
+    </section>
+    <section class="project-section container ai-block howto-stage" aria-labelledby="build">
+      <h2 class="section-title" id="build" data-reveal="text">Hand to AI to build</h2>
+      <p class="ai-block__note" data-reveal="text">Example from an earlier tool: Error Message Rewriter</p>
+      <div class="howto-excerpts">
+        <figure class="howto-excerpt sq" data-squircle="16" data-reveal="text">
+          <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
+          <figcaption class="howto-excerpt__source">task-03/README.md, prompt v1 → v2 results</figcaption>
+          <div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table">
+            <table class="ai-table">
+              <thead><tr><th aria-hidden="true"></th><th class="num">Prompt v1, no schema</th><th class="num">Prompt v1 + schema</th><th class="num">Prompt v2 + schema</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Format errors</th><td class="num">1 / 11</td><td class="num"><strong>0 / 11</strong></td><td class="num">0 / 4</td></tr>
+                <tr><th scope="row">Content-rule violations</th><td class="num">1 / 11</td><td class="num">2 / 11</td><td class="num"><strong>0 / 4</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <blockquote class="howto-excerpt__quote"><p class="howto-excerpt__text">Prompt v2 fixed every rule violation in the 4 cases that failed before (re-run on those 4 only).</p>
+          <p class="howto-excerpt__text">Known gap: the friendly version still sometimes guesses a cause or makes a promise. This is noted for prompt v3.</p></blockquote>
+        </figure>
+        <figure class="howto-excerpt sq" data-squircle="16" data-reveal="text">
+          <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
+          <figcaption class="howto-excerpt__source">task-02/system-prompt-v2.md, one row of the change log</figcaption>
+          <div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table" lang="zh-Hant-TW">
+            <table class="ai-table">
+              <thead><tr><th>改了哪裡</th><th>為什麼改（哪題出了問題）</th><th>第 2 輪結果</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">新增規則 8「只能說原文有的事實，不能自己補原因」</th><td>第 2、3、4、6 題親切版擬人化、猜原因</td><td>部分有效：「系統累了」「頁面迷路了」消失；但第 6 題親切版仍猜「大家都在用」，第 3 題簡潔版新出現「系統忙碌中」</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="howto-excerpt__translation">
+            <p class="howto-excerpt__label">Translated from Chinese</p>
+          <div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table">
+            <table class="ai-table">
+              <thead><tr><th>What changed</th><th>Why (which case failed)</th><th>Round 2 result</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">New rule 8: &quot;Only state facts in the original; never add a cause&quot;</th><td>The friendly versions of cases 2, 3, 4 and 6 personified the system or guessed a cause</td><td>Partly worked: &quot;the system is tired&quot; and &quot;the page got lost&quot; disappeared, but case 6's friendly version still guessed &quot;everyone is using it&quot;, and case 3's concise version newly said &quot;the system is busy&quot;</td></tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </figure>
+      </div>
+      <div class="ai-try" data-reveal="text">
+        <a class="btn btn--primary" href="https://error-rewriter.finnhuang.workers.dev" target="_blank" rel="noopener" aria-label="Try the Error Message Rewriter (opens in a new tab)">
+          <span class="btn__shape" aria-hidden="true"><span class="btn__ring-a"><i class="l"></i><i class="m"></i><i class="r"></i></span><span class="btn__ring-b"><i class="l"></i><i class="m"></i><i class="r"></i></span><span class="btn__fill"><i class="l"></i><i class="m"></i><i class="r"></i></span></span>
+          <span class="btn__label">Try the Error Message Rewriter ↗</span>
+        </a>
+      </div>
+    </section>
+    <section class="project-section container ai-block howto-stage" aria-labelledby="evals">
+      <h2 class="section-title" id="evals" data-reveal="text">Verify with evals</h2>
+      <div class="howto-excerpts">
+        <figure class="howto-excerpt sq" data-squircle="16" data-reveal="text">
+          <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
+          <figcaption class="howto-excerpt__source">task-10/README.md, one AI decision measured version by version</figcaption>
+          <p class="howto-excerpt__text">Pass rule for each version: precision higher than the version it builds on, recall ≥ 97%, regression 21/21.</p>
+          <div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table">
+            <table class="ai-table">
+              <thead><tr><th>Version</th><th>What changed</th><th class="num">Accuracy</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">False pos.</th><th class="num">Regression</th><th>Verdict</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">baseline</th><td>Task 9 production prompt</td><td class="num">80.6%</td><td class="num">73.3%</td><td class="num">100%</td><td class="num">35</td><td class="num">21/21</td><td>–</td></tr>
+                <tr><th scope="row">v2</th><td>Defines &quot;concrete&quot; and what is not covered</td><td class="num">91.7%</td><td class="num">86.5%</td><td class="num">100%</td><td class="num">15</td><td class="num">21/21</td><td>Passed</td></tr>
+                <tr><th scope="row">v3</th><td>v2 + an &quot;evidence&quot; field written before the decision</td><td class="num">85.0%</td><td class="num">78.0%</td><td class="num">100%</td><td class="num">27</td><td class="num">not run</td><td>Failed: the model copied vague sentences as evidence, so the extra step checked nothing</td></tr>
+                <tr><th scope="row">v4</th><td>v2 + instructions or notes in any language are never evidence</td><td class="num">97.2%</td><td class="num">95.0%</td><td class="num">100%</td><td class="num">10 (6 runs)</td><td class="num">21/21</td><td>Accepted, deployed</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      </div>
+    </section>
+    <section class="project-section container ai-block howto-stage" aria-labelledby="ship">
+      <h2 class="section-title" id="ship" data-reveal="text">Ship</h2>
+      <div class="howto-excerpts">
+        <figure class="howto-excerpt sq" data-squircle="16" data-reveal="text">
+          <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
+          <figcaption class="howto-excerpt__source">task-08/README.md, acceptance checks from the brief</figcaption>
+          <div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table">
+            <table class="ai-table">
+              <thead><tr><th>Check (from the brief)</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A and B differ only in the headline</th><td><strong>Pass.</strong> <code>npm run check:ab</code> renders both versions in headless Edge and diffs the DOM. 1 of 351 lines differs (the <code>&lt;h1&gt;</code>), in both Chinese and English.</td></tr>
+                <tr><th scope="row"><code>X-Robots-Tag</code> header and robots meta on the live URL</th><td><strong>Pass</strong> on the page, CSS and API responses.</td></tr>
+                <tr><th scope="row">Live form: no outbound request, no email in logs</th><td><strong>Pass.</strong> The live API returns <code>{ &quot;demo&quot;: true }</code>. Unit tests record every <code>fetch</code> and <code>console</code> call in demo mode: 0 of each. During a live <code>wrangler tail</code>, the log showed only method, URL and status. Workers Logs are off.</td></tr>
+                <tr><th scope="row">Local form: a new sheet row and a welcome email</th><td><strong>Pass.</strong> 3 test submissions (A zh-TW, B en, B zh-TW) gave 3 rows and 3 emails, with the right variant, language and time in each.</td></tr>
+                <tr><th scope="row">GA4 Realtime shows all three events with <code>variant</code></th><td><strong>Pass</strong>, checked in GA4 Realtime; no email in any parameter.</td></tr>
+                <tr><th scope="row">375 px layout; Lighthouse accessibility ≥ 90</th><td><strong>Accessibility 100</strong> for A and B, on mobile and desktop. Best Practices 100. (SEO 60 is expected: the page is noindex on purpose.)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      </div>
+    </section>
+    <section class="project-section container ai-block" aria-labelledby="role">
+      <h2 class="section-title" id="role" data-reveal="text">What I do, what AI does</h2>
+      <p class="ai-block__text" data-reveal="text">I define the product and write the spec, including the test cases and their expected answers. I also decide every trade-off.</p>
+      <p class="ai-block__text" data-reveal="text">I review each step before the next one. I ran every phone test on my own iPhone, and I sign in to accounts such as Google myself.</p>
+      <p class="ai-block__text" data-reveal="text">Claude Code writes the code and the tests, and revises the prompts from the test results. It also drew the Pencil screens from my direction and feedback.</p>
+    </section>
+    <section class="project-section container ai-block" aria-labelledby="evidence">
+      <h2 class="section-title" id="evidence" data-reveal="text">Evidence for each project</h2>
+      <div class="ai-table-wrap howto-evidence" data-reveal="text" tabindex="0" role="region" aria-label="Evidence table">
+        <table class="ai-table">
+          <thead><tr><th scope="col">Project</th><th scope="col">Define</th><th scope="col">Write the spec</th><th scope="col">Hand to AI to build</th><th scope="col">Verify with evals</th><th scope="col">Ship</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SpeakUp</th><td><span class="howto-nowrap">task-07</span>/<wbr><span class="howto-nowrap">product-definition.md</span></td><td><span class="howto-nowrap">task-08</span>/<wbr>brief.md,<br><span class="howto-nowrap">task-08</span>/<wbr><span class="howto-nowrap">design-spec.md</span>,<br><span class="howto-nowrap">task-09</span>/<wbr>handoff.md</td><td><span class="howto-nowrap">task-09</span>/<wbr>app</td><td><span class="howto-nowrap">task-10</span>/<wbr>eval/<wbr>versions.md</td><td><span class="howto-nowrap">task-08</span> landing page (live)</td></tr>
+            <tr><th scope="row">Design QA Agent</th><td><span class="howto-nowrap">task-12</span>/<wbr>decisions.md</td><td><span class="howto-nowrap">task-12</span>/<wbr><span class="howto-nowrap">mcp-server-spec.md</span></td><td><span class="howto-nowrap">task-12</span>/<wbr>lib,<br><span class="howto-nowrap">task-12</span>/<wbr>mcp</td><td><span class="howto-nowrap">task-12</span>/<wbr>decisions.md,<br><span class="howto-nowrap">task-12</span>/<wbr>eval/<wbr>versions.md</td><td class="howto-evidence__empty">–</td></tr>
+            <tr><th scope="row">RAG Q&amp;A</th><td><span class="howto-nowrap">task-11</span>/<wbr>decisions.md</td><td><span class="howto-nowrap">task-11</span>/<wbr>handoff.md</td><td><span class="howto-nowrap">task-11</span>/<wbr>lib</td><td><span class="howto-nowrap">task-11</span>/<wbr>decisions.md,<br><span class="howto-nowrap">task-11</span>/<wbr>README.md</td><td class="howto-evidence__empty">–</td></tr>
+            <tr><th scope="row">Ad Copy Variants</th><td><span class="howto-nowrap">task-05</span>/<wbr><span class="howto-nowrap">ad-research.md</span></td><td><span class="howto-nowrap">task-05</span>/<wbr>handoff.md</td><td><span class="howto-nowrap">task-05</span>/<wbr>src</td><td class="howto-evidence__empty">–</td><td>Live tool</td></tr>
+            <tr><th scope="row">n8n Automations</th><td><span class="howto-nowrap">task-06</span>/<wbr>handoff.md</td><td><span class="howto-nowrap">task-06</span>/<wbr>handoff.md</td><td><span class="howto-nowrap">task-04</span>/<wbr>workflow.json,<br><span class="howto-nowrap">task-06</span>/<wbr>workflow.json</td><td><span class="howto-nowrap">task-04</span>/<wbr>README.md</td><td>Runs on my PC: real weekly reports</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: identical on every page. -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__credit">Finn Huang · Made with Claude Code</p>
+      <ul class="site-footer__links">
+        <li><a class="site-footer__link" href="https://www.linkedin.com/in/finn-huang-227323421" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a class="site-footer__link" href="https://www.behance.net/huangjack2" target="_blank" rel="noopener">Behance</a></li>
+        <li><a class="site-footer__link" href="/Finn-Huang-Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+        <li><a class="site-footer__link" href="/Finn-Huang-Resume-zh.pdf" target="_blank" rel="noopener" lang="zh-Hant">中文履歷</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

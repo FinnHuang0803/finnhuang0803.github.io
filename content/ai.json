@@ -1,0 +1,69 @@
+[
+  {
+    "id": "speakup",
+    "order": 1,
+    "group": "product",
+    "wide": true,
+    "title": "SpeakUp",
+    "summary": "An app for practising one English job interview out loud.",
+    "hover": "Paste a job post, answer five questions, get feedback in Chinese. It passed 15 of 15 failure tests on an iPhone.",
+    "tags": ["Expo", "Cloudflare Workers", "Gemini"],
+    "card": { "light": "#DDE1F2", "dark": "#1D2030" },
+    "cover": { "1x": "/ai/speakup/cover-800.webp", "1200": "/ai/speakup/cover-1200.webp", "2x": "/ai/speakup/cover-1600.webp", "width": 800, "height": 450 },
+    "fade": { "1x": "/ai/speakup/fade-800.webp", "1200": "/ai/speakup/fade-1200.webp", "2x": "/ai/speakup/fade-1600.webp" },
+    "sizes": "(min-width: 1280px) 800px, (min-width: 1024px) 62vw, 92vw",
+    "loopVideo": "/ai/speakup/hover.mp4"
+  },
+  {
+    "id": "design-qa",
+    "order": 2,
+    "group": "internal",
+    "title": "Design QA Agent",
+    "summary": "Checks a web page against my site's design rules.",
+    "hover": "It found all 10 planted issues in each of 3 runs, with no false alarms on the decoys.",
+    "tags": ["MCP", "Playwright", "Claude Desktop"],
+    "card": { "light": "#DFE3E8", "dark": "#1D2126" },
+    "cover": { "1x": "/ai/design-qa/cover-800.webp", "1200": "/ai/design-qa/cover-1200.webp", "2x": "/ai/design-qa/cover-1600.webp", "width": 800, "height": 600 },
+    "fade": { "1x": "/ai/design-qa/fade-800.webp", "1200": "/ai/design-qa/fade-1200.webp", "2x": "/ai/design-qa/fade-1600.webp" },
+    "hoverVideo": "/ai/design-qa/hover.mp4"
+  },
+  {
+    "id": "rag",
+    "order": 3,
+    "group": "internal",
+    "title": "RAG Q&A",
+    "summary": "Answers questions about my design spec, quoting the exact lines.",
+    "hover": "13 of 15 test questions right. If a quote can't be found in the spec, the answer isn't shown.",
+    "tags": ["Workers AI", "Vectorize", "Structured output"],
+    "card": { "light": "#E6E1D8", "dark": "#25221D" },
+    "cover": { "1x": "/ai/rag/cover-800.webp", "1200": "/ai/rag/cover-1200.webp", "2x": "/ai/rag/cover-1600.webp", "width": 800, "height": 600 },
+    "fade": { "1x": "/ai/rag/fade-800.webp", "1200": "/ai/rag/fade-1200.webp", "2x": "/ai/rag/fade-1600.webp" },
+    "hoverVideo": "/ai/rag/hover.mp4"
+  },
+  {
+    "id": "ad-copy",
+    "order": 4,
+    "group": "internal",
+    "title": "Ad Copy Variants",
+    "summary": "Writes five Meta ad variants, each testing one idea.",
+    "hover": "A second check flags weak variants. On the same 40 ads, its false alarms dropped from 11 to 0.",
+    "tags": ["LLM-as-a-judge", "Structured output", "Cloudflare Workers"],
+    "card": { "light": "#EDE3D3", "dark": "#28231B" },
+    "cover": { "1x": "/ai/ad-copy/cover-800.webp", "1200": "/ai/ad-copy/cover-1200.webp", "2x": "/ai/ad-copy/cover-1600.webp", "width": 800, "height": 600 },
+    "fade": { "1x": "/ai/ad-copy/fade-800.webp", "1200": "/ai/ad-copy/fade-1200.webp", "2x": "/ai/ad-copy/fade-1600.webp" },
+    "hoverVideo": "/ai/ad-copy/hover.mp4"
+  },
+  {
+    "id": "n8n",
+    "order": 5,
+    "group": "internal",
+    "title": "n8n Automations",
+    "summary": "Sorts contact-form messages and emails me a weekly report on my site.",
+    "hover": "10 of 10 test messages sorted correctly. Code checks every number in the report before it goes out.",
+    "tags": ["n8n", "GA4 Data API", "Gmail"],
+    "card": { "light": "#EEDDE1", "dark": "#2A1E21" },
+    "cover": { "1x": "/ai/n8n/cover-800.webp", "1200": "/ai/n8n/cover-1200.webp", "2x": "/ai/n8n/cover-1600.webp", "width": 800, "height": 600 },
+    "fade": { "1x": "/ai/n8n/fade-800.webp", "1200": "/ai/n8n/fade-1200.webp", "2x": "/ai/n8n/fade-1600.webp" },
+    "hoverVideo": "/ai/n8n/hover.mp4"
+  }
+]

@@ -1,5 +1,7 @@
 // Project cards on Home (site-design-system.md §4.2, §4.3).
 // Cards are built from /content/projects.json, so adding a project needs no code change.
+// The AI page (§16) uses the same cards with its own data file and link prefix (initCards
+// options; the defaults are Home's), plus one wide card whose video loops while in view.
 //
 // Hover (mouse only):
 // - One spring per card (spring-state) drives everything at once: lift, scale, shadow,
@@ -31,10 +33,11 @@ function el(tag, cls, attrs = {}) {
   return n;
 }
 
-function buildCard(p, i) {
+function buildCard(p, i, prefix) {
   const li = el("li", "card-cell");
+  if (p.wide) li.classList.add("card-cell--wide");
   li.style.setProperty("--i", i);
-  const a = el("a", "card", { href: `/work/${p.id}/` });
+  const a = el("a", "card", { href: `${prefix}${p.id}/` });
   a.style.setProperty("--tint-light", p.card.light);
   a.style.setProperty("--tint-dark", p.card.dark);
 
@@ -43,7 +46,7 @@ function buildCard(p, i) {
   const bg = shapeSvg("card__bg", `${p.id}-b`);
   const body = el("div", "card__body");
 
-  const SIZES = "(min-width: 1280px) 384px, (min-width: 1024px) 30vw, (min-width: 600px) 46vw, 92vw";
+  const SIZES = p.sizes || "(min-width: 1280px) 384px, (min-width: 1024px) 30vw, (min-width: 600px) 46vw, 92vw";
   const cover = el("div", "card__cover");
   const img = el("img", "card__img", {
     src: p.cover["1x"],
@@ -63,10 +66,10 @@ function buildCard(p, i) {
     });
   }
   let video = null;
-  if (p.hoverVideo) {
+  if (p.hoverVideo || p.loopVideo) {
     video = el("video", "card__video", { muted: "", playsinline: "", loop: "", preload: "none", "aria-hidden": "true", tabindex: "-1" });
     video.muted = true;
-    video.dataset.src = p.hoverVideo;
+    video.dataset.src = p.hoverVideo || p.loopVideo;
     cover.appendChild(video);
   }
 
@@ -78,7 +81,7 @@ function buildCard(p, i) {
   const summary = el("p", "card__summary");
   summary.textContent = p.summary;
   summary.id = `card-${p.id}-summary`;
-  // Screen readers hear the project name and its summary only (step 7, Jack): the hover lines
+  // Screen readers hear the project name and its summary only (step 7, Finn): the hover lines
   // and the tags are visual extras.
   a.setAttribute("aria-labelledby", `${title.id} ${summary.id}`);
   const more = el("div", "card__more", { "aria-hidden": "true" });
@@ -102,7 +105,7 @@ function buildCard(p, i) {
   a.appendChild(lift);
   li.appendChild(a);
 
-  return { id: p.id, li, a, lift, shadow, bg, body, ring, img, fade, video, text, title, summary, more, tags, delta: 0, shift: 0, w: 0, h: 0, hovered: false, enterAt: 0, leaveTimer: 0 };
+  return { id: p.id, loop: !!p.loopVideo, li, a, lift, shadow, bg, body, ring, img, fade, video, text, title, summary, more, tags, delta: 0, shift: 0, w: 0, h: 0, hovered: false, enterAt: 0, leaveTimer: 0 };
 }
 
 // ---------- The card's squircle, able to grow downward on hover ----------
@@ -167,7 +170,7 @@ function render(card, p) {
 // ---------- Hover video ----------
 function playVideo(card) {
   const v = card.video;
-  if (!v) return;
+  if (!v || card.loop) return;
   if (!v.src) { v.src = v.dataset.src; v.preload = "auto"; }
   clearTimeout(card.videoReset);
   card.videoWanted = true;
@@ -184,7 +187,7 @@ function playVideo(card) {
 }
 function stopVideo(card) {
   const v = card.video;
-  if (!v || !card.videoWanted) return;
+  if (!v || card.loop || !card.videoWanted) return;
   card.videoWanted = false;
   v.pause();
   v.classList.remove("is-on");                 // fades back to the cover (= frame 1)
@@ -194,11 +197,12 @@ function stopVideo(card) {
   }, 260);
 }
 
-export async function initCards(grid) {
-  const res = await fetch("/content/projects.json");
+export async function initCards(grid, { src = "/content/projects.json", prefix = "/work/", mount = null } = {}) {
+  const res = await fetch(src);
   const projects = (await res.json()).sort((a, b) => a.order - b.order);
-  const cards = projects.map(buildCard);
-  grid.append(...cards.map(c => c.li));
+  const cards = projects.map((p, i) => buildCard(p, i, prefix));
+  if (mount) projects.forEach((p, i) => mount(p, cards[i].li));
+  else grid.append(...cards.map(c => c.li));
 
   // Tint, shadow and focus ring are all drawn on the card's squircle.
   const ro = new ResizeObserver(entries => {
@@ -261,8 +265,9 @@ export async function initCards(grid) {
       .filter(c => pending.has(c))
       .sort((a, b) => cards.indexOf(a) - cards.indexOf(b));
     batch.forEach(c => { pending.delete(c); io.unobserve(c.li); });
-    // Wait for the covers so a card never rises in empty.
-    Promise.all(batch.flatMap(c => [c.img, c.fade].filter(Boolean).map(i => (i.decode ? i.decode().catch(() => {}) : null)))).then(() => {
+    // Wait for the covers so a card never rises in empty. (A hidden image, like the wide card's
+    // fade band beside its video, never loads lazily, so it is not waited for.)
+    Promise.all(batch.flatMap(c => [c.img, c.fade].filter(i => i && i.getClientRects().length).map(i => (i.decode ? i.decode().catch(() => {}) : null)))).then(() => {
       // Back pressed while the project was still opening: these cards were on screen a moment
       // ago, so they show at once instead of replaying the entrance.
       const instant = !!(homing && batch.length && pt.returning && pt.returning.instant);
@@ -411,7 +416,7 @@ export async function initCards(grid) {
 
   // Load the hover video once the grid comes into view (mouse devices only; step 7: it used to
   // load with the page).
-  const videoCards = cards.filter(c => c.video);
+  const videoCards = cards.filter(c => c.video && !c.loop);
   if (videoCards.length) {
     const vio = new IntersectionObserver(entries => {
       // A grid that only touches the bottom edge (it starts right at the fold) does not count.
@@ -420,5 +425,31 @@ export async function initCards(grid) {
       vio.disconnect();
     }, { threshold: [0, 0.01] });
     vio.observe(grid);
+  }
+
+  // The wide card's video (§16.2) plays muted and looping while at least 30% of it is on
+  // screen, and downloads only then; with reduced motion it never plays and the cover stays.
+  const loopCards = cards.filter(c => c.loop);
+  if (loopCards.length) {
+    const lio = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        const c = loopCards.find(k => k.video === e.target);
+        const v = c.video;
+        if (e.intersectionRatio >= 0.3 && !reduceMotion.matches) {
+          if (!v.src) { v.preload = "auto"; v.src = v.dataset.src; }
+          const pr = v.play();
+          const show = () => {
+            if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => v.classList.add("is-on"));
+            else v.classList.add("is-on");
+          };
+          if (pr && pr.then) pr.then(show, () => {}); else show();
+        } else if (v.src) v.pause();
+      }
+    }, { threshold: [0, 0.3] });
+    loopCards.forEach(c => lio.observe(c.video));
+    reduceMotion.addEventListener("change", () => {
+      if (!reduceMotion.matches) return;
+      loopCards.forEach(c => { c.video.pause(); c.video.classList.remove("is-on"); try { c.video.currentTime = 0; } catch (e) {} });
+    });
   }
 }
