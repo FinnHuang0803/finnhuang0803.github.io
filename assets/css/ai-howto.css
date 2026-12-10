@@ -88,3 +88,36 @@
 .howto-excerpt:has(.ai-table) { max-width: none; }
 .howto-nowrap { white-space: nowrap; }
 .howto-evidence td { hyphens: none; overflow-wrap: normal; word-break: normal; }
+
+/* ---------- Scroll hint (2026-12-10, §16.6): a table wider than its box fades out at the right
+   edge, so it reads as "more to the side". Shown only while the table overflows and is not
+   scrolled to its end (ai-howto.js sets the classes). The fade is drawn over the table in the
+   colour behind it: the excerpt card's surface, or the page for the evidence table. ---------- */
+.howto-scroll { position: relative; --fade-to: var(--surface); }
+.howto-scroll--page { --fade-to: var(--bg); }
+.howto-scroll::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 48px;
+  background: linear-gradient(to right, transparent, var(--fade-to));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.howto-scroll.is-scrollable:not(.is-end)::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .howto-scroll::after { transition: none; } }
+/* The words "Scroll →" above such a table, also only while it overflows (the fade alone can
+   fall on a gap between columns at 360). Hidden from screen readers: the table box is a
+   labelled region they can already move through. */
+.howto-scroll__hint {
+  display: none;
+  margin: 0 0 8px;
+  font-size: var(--meta-size-small);
+  line-height: var(--meta-lh);
+  font-weight: var(--meta-weight-strong);
+  letter-spacing: var(--tracking-small);
+  color: var(--ink-2);
+}
+.howto-scroll__hint.is-on { display: block; }
+.howto-excerpt .howto-scroll__hint { margin-bottom: -8px; }   /* the card's 16px gap, minus 8 */

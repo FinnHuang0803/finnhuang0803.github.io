@@ -106,3 +106,9 @@
   border-radius: 4px;
 }
 .ai-more__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* Internal tools: two per row on desktop (2 × 2, Jack 2026-12-10). Below 1024 the shared
+   card-grid rules apply unchanged (two columns, then one). Work's grid is not touched. */
+@media (min-width: 1024px) {
+  .card-grid[data-ai-group="internal"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

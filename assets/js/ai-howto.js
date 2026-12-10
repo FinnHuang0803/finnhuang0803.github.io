@@ -16,6 +16,24 @@
       return !!(ref && ref.origin === location.origin && ref.pathname === "/ai/" && history.length > 1);
     } catch (e) { return false; }
   }
+  // Scroll hint: mark each table box that is wider than the screen allows, and whether it has
+  // been scrolled to its end (ai-howto.css draws the fade). This file loads in <head>, so it
+  // waits until the tables are parsed.
+  function initHints() { document.querySelectorAll(".howto-scroll").forEach(function (outer) {
+    var box = outer.querySelector(".ai-table-wrap");
+    if (!box) return;
+    function update() {
+      var over = box.scrollWidth > box.clientWidth + 1;
+      outer.classList.toggle("is-scrollable", over);
+      outer.classList.toggle("is-end", !over || box.scrollLeft + box.clientWidth >= box.scrollWidth - 1);
+      var hint = outer.previousElementSibling;
+      if (hint && hint.classList.contains("howto-scroll__hint")) hint.classList.toggle("is-on", over);
+    }
+    box.addEventListener("scroll", update, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(update).observe(box); else window.addEventListener("resize", update);
+    update();
+  }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initHints); else initHints();
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a.back-link");
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

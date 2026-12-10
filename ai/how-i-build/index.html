@@ -144,7 +144,7 @@
         <figure class="howto-excerpt sq" data-squircle="16" data-reveal="text">
           <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
           <figcaption class="howto-excerpt__source">task-03/README.md, prompt v1 → v2 results</figcaption>
-          <div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table">
+          <p class="howto-scroll__hint" aria-hidden="true">Scroll →</p><div class="howto-scroll"><div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table">
             <table class="ai-table">
               <thead><tr><th aria-hidden="true"></th><th class="num">Prompt v1, no schema</th><th class="num">Prompt v1 + schema</th><th class="num">Prompt v2 + schema</th></tr></thead>
               <tbody>
@@ -152,31 +152,31 @@
                 <tr><th scope="row">Content-rule violations</th><td class="num">1 / 11</td><td class="num">2 / 11</td><td class="num"><strong>0 / 4</strong></td></tr>
               </tbody>
             </table>
-          </div>
+          </div></div>
           <blockquote class="howto-excerpt__quote"><p class="howto-excerpt__text">Prompt v2 fixed every rule violation in the 4 cases that failed before (re-run on those 4 only).</p>
           <p class="howto-excerpt__text">Known gap: the friendly version still sometimes guesses a cause or makes a promise. This is noted for prompt v3.</p></blockquote>
         </figure>
         <figure class="howto-excerpt sq" data-squircle="16" data-reveal="text">
           <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
           <figcaption class="howto-excerpt__source">task-02/system-prompt-v2.md, one row of the change log</figcaption>
-          <div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table" lang="zh-Hant-TW">
+          <p class="howto-scroll__hint" aria-hidden="true">Scroll →</p><div class="howto-scroll"><div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table" lang="zh-Hant-TW">
             <table class="ai-table">
               <thead><tr><th>改了哪裡</th><th>為什麼改（哪題出了問題）</th><th>第 2 輪結果</th></tr></thead>
               <tbody>
                 <tr><th scope="row">新增規則 8「只能說原文有的事實，不能自己補原因」</th><td>第 2、3、4、6 題親切版擬人化、猜原因</td><td>部分有效：「系統累了」「頁面迷路了」消失；但第 6 題親切版仍猜「大家都在用」，第 3 題簡潔版新出現「系統忙碌中」</td></tr>
               </tbody>
             </table>
-          </div>
+          </div></div>
           <div class="howto-excerpt__translation">
             <p class="howto-excerpt__label">Translated from Chinese</p>
-          <div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table">
+          <p class="howto-scroll__hint" aria-hidden="true">Scroll →</p><div class="howto-scroll"><div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table">
             <table class="ai-table">
               <thead><tr><th>What changed</th><th>Why (which case failed)</th><th>Round 2 result</th></tr></thead>
               <tbody>
                 <tr><th scope="row">New rule 8: &quot;Only state facts in the original; never add a cause&quot;</th><td>The friendly versions of cases 2, 3, 4 and 6 personified the system or guessed a cause</td><td>Partly worked: &quot;the system is tired&quot; and &quot;the page got lost&quot; disappeared, but case 6's friendly version still guessed &quot;everyone is using it&quot;, and case 3's concise version newly said &quot;the system is busy&quot;</td></tr>
               </tbody>
             </table>
-          </div>
+          </div></div>
           </div>
         </figure>
       </div>
@@ -194,7 +194,7 @@
           <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
           <figcaption class="howto-excerpt__source">task-10/README.md, one AI decision measured version by version</figcaption>
           <p class="howto-excerpt__text">Pass rule for each version: precision higher than the version it builds on, recall ≥ 97%, regression 21/21.</p>
-          <div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table">
+          <p class="howto-scroll__hint" aria-hidden="true">Scroll →</p><div class="howto-scroll"><div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table">
             <table class="ai-table">
               <thead><tr><th>Version</th><th>What changed</th><th class="num">Accuracy</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">False pos.</th><th class="num">Regression</th><th>Verdict</th></tr></thead>
               <tbody>
@@ -204,7 +204,7 @@
                 <tr><th scope="row">v4</th><td>v2 + instructions or notes in any language are never evidence</td><td class="num">97.2%</td><td class="num">95.0%</td><td class="num">100%</td><td class="num">10 (6 runs)</td><td class="num">21/21</td><td>Accepted, deployed</td></tr>
               </tbody>
             </table>
-          </div>
+          </div></div>
         </figure>
       </div>
     </section>
@@ -214,7 +214,7 @@
         <figure class="howto-excerpt sq" data-squircle="16" data-reveal="text">
           <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
           <figcaption class="howto-excerpt__source">task-08/README.md, acceptance checks from the brief</figcaption>
-          <div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table">
+          <p class="howto-scroll__hint" aria-hidden="true">Scroll →</p><div class="howto-scroll"><div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table">
             <table class="ai-table">
               <thead><tr><th>Check (from the brief)</th><th>Result</th></tr></thead>
               <tbody>
@@ -226,7 +226,7 @@
                 <tr><th scope="row">375 px layout; Lighthouse accessibility ≥ 90</th><td><strong>Accessibility 100</strong> for A and B, on mobile and desktop. Best Practices 100. (SEO 60 is expected: the page is noindex on purpose.)</td></tr>
               </tbody>
             </table>
-          </div>
+          </div></div>
         </figure>
       </div>
     </section>
@@ -238,7 +238,7 @@
     </section>
     <section class="project-section container ai-block" aria-labelledby="evidence">
       <h2 class="section-title" id="evidence" data-reveal="text">Evidence for each project</h2>
-      <div class="ai-table-wrap howto-evidence" data-reveal="text" tabindex="0" role="region" aria-label="Evidence table">
+      <p class="howto-scroll__hint" aria-hidden="true">Scroll →</p><div class="howto-scroll howto-scroll--page"><div class="ai-table-wrap howto-evidence" data-reveal="text" tabindex="0" role="region" aria-label="Evidence table">
         <table class="ai-table">
           <thead><tr><th scope="col">Project</th><th scope="col">Define</th><th scope="col">Write the spec</th><th scope="col">Hand to AI to build</th><th scope="col">Verify with evals</th><th scope="col">Ship</th></tr></thead>
           <tbody>
@@ -249,7 +249,8 @@
             <tr><th scope="row">n8n Automations</th><td><span class="howto-nowrap">task-06</span>/<wbr>handoff.md</td><td><span class="howto-nowrap">task-06</span>/<wbr>handoff.md</td><td><span class="howto-nowrap">task-04</span>/<wbr>workflow.json,<br><span class="howto-nowrap">task-06</span>/<wbr>workflow.json</td><td><span class="howto-nowrap">task-04</span>/<wbr>README.md</td><td>Runs on my PC: real weekly reports</td></tr>
           </tbody>
         </table>
-      </div>
+      </div></div>
+      <p class="ai-block__text" data-reveal="text">These files are in my private course folder. I'm happy to walk through any of them in an interview.</p>
     </section>
   </main>
 
