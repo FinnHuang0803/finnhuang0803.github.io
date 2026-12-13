@@ -1,7 +1,7 @@
 /* AI work (/ai/): first screen, the two card groups and the SpeakUp wide card.
    Rules: site-design-system.md §16.2, §16.3; the cards themselves come from home.css (§4.2). */
 
-/* ---------- First screen: title, subtitle, opening line, three numbers (§16.2) ---------- */
+/* ---------- First screen: title and opening line (§16.2); the number styles below are also used by the SpeakUp case page ---------- */
 .ai-intro {
   min-height: calc(100vh - var(--nav-h));
   min-height: calc(100svh - var(--nav-h));
