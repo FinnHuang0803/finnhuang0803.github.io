@@ -18,14 +18,6 @@
   letter-spacing: var(--tracking-display);
   color: var(--ink);
 }
-.ai-sub {
-  margin-top: 16px;
-  font-size: var(--meta-size);
-  line-height: var(--meta-lh);
-  font-weight: var(--meta-weight-strong);
-  letter-spacing: var(--tracking-small);
-  color: var(--ink-2);
-}
 .ai-lead {
   max-width: 36em;
   margin: clamp(32px, 3.3333vw, 48px) auto 0;
