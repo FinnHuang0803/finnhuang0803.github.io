@@ -118,17 +118,20 @@
       </div>
     </header>
     <section class="project-section container ai-block ai-chapter" aria-labelledby="problem">
+      <div class="item" data-item>
       <h2 class="section-title" id="problem" tabindex="-1" data-reveal="text">Problem</h2>
       <p class="ai-block__text" data-reveal="text">Before an English interview, job seekers have nowhere to practise out loud for that one interview. They go over their notes silently, then go blank halfway through their introduction.</p>
       <p class="ai-block__text" data-reveal="text">Tutors cost money and need booking, and practising with friends means making mistakes in front of people you know.</p>
       <p class="ai-block__text" data-reveal="text">Other AI interview tools already write questions from a job post. SpeakUp's difference is the feedback. It gives no score and doesn't write your answer. It tells you in Chinese what you haven't said yet, then gives one English sentence you could say.</p>
+      </div>
     </section>
     <section class="project-section container ai-block ai-chapter" aria-labelledby="product-definition">
+      <div class="item" data-item>
       <h2 class="section-title" id="product-definition" tabindex="-1" data-reveal="text">Product definition</h2>
       <p class="ai-block__text" data-reveal="text">For job seekers in Taiwan, aged 25 to 35, with an English interview in the next one to four weeks. They read English well but don't speak it fluently.</p>
       <p class="ai-block__text" data-reveal="text">One flow only: paste a job post → answer five questions out loud → get feedback on each.</p>
       <p class="ai-block__text" data-reveal="text">Success is the number of people who finish a mock interview each week: all five questions answered, and feedback read on at least one.</p>
-      <h3 class="ai-block__sub" data-reveal="text">Left out on purpose</h3>
+      <h3 class="ai-block__sub" data-reveal="text" data-item-split>Left out on purpose</h3>
       <div class="ai-table-wrap" data-reveal="text" tabindex="0" role="region" aria-label="Results table">
         <table class="ai-table">
           <thead><tr><th>Not this time</th><th>Why</th></tr></thead>
@@ -140,14 +143,16 @@
           </tbody>
         </table>
       </div>
+      </div>
     </section>
     <section class="project-section container ai-block ai-chapter" aria-labelledby="design-decisions">
+      <div class="item" data-item>
       <h2 class="section-title" id="design-decisions" tabindex="-1" data-reveal="text">Design decisions</h2>
       <p class="ai-block__text" data-reveal="text">23 screens were designed in Pencil before any code, including every error state.</p>
       <p class="ai-block__text" data-reveal="text">Each colour has one meaning. Peach is always the AI.</p>
       <p class="ai-block__text" data-reveal="text">One black button per screen. No scores, and no confidence numbers, because a model's own confidence is not reliable.</p>
       <p class="ai-block__text" data-reveal="text">After a review, the large glows were removed: translucent cards on top of them mixed into muddy colours. Only screens 03, 10 and 13 were redrawn as samples. The rest followed the written rules in code.</p>
-      <figure class="ai-pair" data-reveal="figure">
+      <figure class="ai-pair" data-reveal="figure" data-item-split>
         <div class="ai-pair__item">
           <div class="ai-phone sq" data-squircle="28"><img src="/ai/speakup/p03-questions-320.webp" srcset="/ai/speakup/p03-questions-320.webp 320w, /ai/speakup/p03-questions-640.webp 640w, /ai/speakup/p03-questions-960.webp 960w" sizes="(max-width: 767.98px) 260px, 320px" width="320" height="692" alt="Design mockup: questions screen" loading="lazy" decoding="async"><svg class="sq-shape" aria-hidden="true"><path class="ring"/></svg></div>
           <p class="step__label">Design mockup</p>
@@ -158,7 +163,9 @@
         </div>
         <figcaption class="ai-pair__note">Replay: saved real AI answers from an earlier run. The recording is simulated.</figcaption>
       </figure>
-      <figure class="ai-pair" data-reveal="figure">
+      </div>
+      <div class="item" data-item>
+      <figure class="ai-pair" data-reveal="figure" data-item-split>
         <div class="ai-pair__item">
           <div class="ai-phone sq" data-squircle="28"><img src="/ai/speakup/p10-transcript-320.webp" srcset="/ai/speakup/p10-transcript-320.webp 320w, /ai/speakup/p10-transcript-640.webp 640w, /ai/speakup/p10-transcript-960.webp 960w" sizes="(max-width: 767.98px) 260px, 320px" width="320" height="692" alt="Design mockup: transcript screen" loading="lazy" decoding="async"><svg class="sq-shape" aria-hidden="true"><path class="ring"/></svg></div>
           <p class="step__label">Design mockup</p>
@@ -168,7 +175,9 @@
           <p class="step__label">Built app, replay</p>
         </div>
       </figure>
-      <figure class="ai-pair" data-reveal="figure">
+      </div>
+      <div class="item" data-item>
+      <figure class="ai-pair" data-reveal="figure" data-item-split>
         <div class="ai-pair__item">
           <div class="ai-phone sq" data-squircle="28"><img src="/ai/speakup/p13-feedback-320.webp" srcset="/ai/speakup/p13-feedback-320.webp 320w, /ai/speakup/p13-feedback-640.webp 640w, /ai/speakup/p13-feedback-960.webp 960w" sizes="(max-width: 767.98px) 260px, 320px" width="320" height="692" alt="Design mockup: feedback screen" loading="lazy" decoding="async"><svg class="sq-shape" aria-hidden="true"><path class="ring"/></svg></div>
           <p class="step__label">Design mockup</p>
@@ -178,14 +187,16 @@
           <p class="step__label">Built app, replay</p>
         </div>
       </figure>
+      </div>
     </section>
     <section class="project-section container ai-block ai-chapter" aria-labelledby="ai-features">
+      <div class="item" data-item>
       <h2 class="section-title" id="ai-features" tabindex="-1" data-reveal="text">AI features and failure handling</h2>
       <p class="ai-block__text" data-reveal="text">The AI writes the questions and the feedback. Code does every count and check, and the AI never calculates a number.</p>
       <p class="ai-block__text" data-reveal="text">Every AI step has a way forward when it fails.</p>
       <figure class="fig fig--rows">
-        <div class="row ai-tour" data-reveal="figure">
-          <div class="step">
+        <div class="row ai-tour">
+          <div class="step" data-reveal="figure" data-item-split>
             <div class="phone">
               <div class="ai-phone sq" data-squircle="28"><img src="/ai/speakup/s03-questions-320.webp" srcset="/ai/speakup/s03-questions-320.webp 320w, /ai/speakup/s03-questions-640.webp 640w, /ai/speakup/s03-questions-960.webp 960w" sizes="(max-width: 767.98px) 260px, 320px" width="320" height="692" alt="Five questions, each with its job post quote" loading="lazy" decoding="async"><svg class="sq-shape" aria-hidden="true"><path class="ring"/></svg></div>
               <button class="marker" type="button" style="--x: 5%; --y: 35%" data-note="note-1" aria-label="Note 1" aria-describedby="note-1"><span>1</span></button>
@@ -200,7 +211,7 @@
               </div>
             </div>
           </div>
-          <div class="step">
+          <div class="step" data-reveal="figure" data-item-split>
             <div class="phone">
               <div class="ai-phone sq" data-squircle="28"><img src="/ai/speakup/s10-transcript-320.webp" srcset="/ai/speakup/s10-transcript-320.webp 320w, /ai/speakup/s10-transcript-640.webp 640w, /ai/speakup/s10-transcript-960.webp 960w" sizes="(max-width: 767.98px) 260px, 320px" width="320" height="692" alt="Transcript of the spoken answer, ready to edit" loading="lazy" decoding="async"><svg class="sq-shape" aria-hidden="true"><path class="ring"/></svg></div>
               <button class="marker" type="button" style="--x: 5%; --y: 30%" data-note="note-2" aria-label="Note 2" aria-describedby="note-2"><span>2</span></button>
@@ -215,7 +226,7 @@
               </div>
             </div>
           </div>
-          <div class="step">
+          <div class="step" data-reveal="figure" data-item-split>
             <div class="phone">
               <div class="ai-phone sq" data-squircle="28"><img src="/ai/speakup/s13-feedback-320.webp" srcset="/ai/speakup/s13-feedback-320.webp 320w, /ai/speakup/s13-feedback-640.webp 640w, /ai/speakup/s13-feedback-960.webp 960w" sizes="(max-width: 767.98px) 260px, 320px" width="320" height="692" alt="Feedback with key points covered and not yet" loading="lazy" decoding="async"><svg class="sq-shape" aria-hidden="true"><path class="ring"/></svg></div>
               <button class="marker" type="button" style="--x: 5%; --y: 17.6%" data-note="note-3" aria-label="Note 3" aria-describedby="note-3"><span>3</span></button>
@@ -231,8 +242,12 @@
             </div>
           </div>
         </div>
-        <div class="row ai-tour" data-reveal="figure">
-          <div class="step">
+      </figure>
+      </div>
+      <div class="item" data-item>
+      <figure class="fig fig--rows">
+        <div class="row ai-tour">
+          <div class="step" data-reveal="figure" data-item-split>
             <div class="phone">
               <div class="ai-phone sq" data-squircle="28"><img src="/ai/speakup/f05-timeout-320.webp" srcset="/ai/speakup/f05-timeout-320.webp 320w, /ai/speakup/f05-timeout-640.webp 640w, /ai/speakup/f05-timeout-960.webp 960w" sizes="(max-width: 767.98px) 260px, 320px" width="320" height="692" alt="Took too long message with five common questions" loading="lazy" decoding="async"><svg class="sq-shape" aria-hidden="true"><path class="ring"/></svg></div>
               <span class="ai-step__tag ai-phone__tag">Simulated</span>
@@ -248,7 +263,7 @@
               </div>
             </div>
           </div>
-          <div class="step">
+          <div class="step" data-reveal="figure" data-item-split>
             <div class="phone">
               <div class="ai-phone sq" data-squircle="28"><img src="/ai/speakup/f10-not-english-320.webp" srcset="/ai/speakup/f10-not-english-320.webp 320w, /ai/speakup/f10-not-english-640.webp 640w, /ai/speakup/f10-not-english-960.webp 960w" sizes="(max-width: 767.98px) 260px, 320px" width="320" height="692" alt="An answer in Chinese with the message Answer in English to get feedback" loading="lazy" decoding="async"><svg class="sq-shape" aria-hidden="true"><path class="ring"/></svg></div>
               <button class="marker" type="button" style="--x: 5%; --y: 30.8%" data-note="note-5" aria-label="Note 5" aria-describedby="note-5"><span>5</span></button>
@@ -263,7 +278,7 @@
               </div>
             </div>
           </div>
-          <div class="step">
+          <div class="step" data-reveal="figure" data-item-split>
             <div class="phone">
               <div class="ai-phone sq" data-squircle="28"><img src="/ai/speakup/f02-too-long-320.webp" srcset="/ai/speakup/f02-too-long-320.webp 320w, /ai/speakup/f02-too-long-640.webp 640w, /ai/speakup/f02-too-long-960.webp 960w" sizes="(max-width: 767.98px) 260px, 320px" width="320" height="692" alt="Job post over 5,000 characters with an error under the field" loading="lazy" decoding="async"><svg class="sq-shape" aria-hidden="true"><path class="ring"/></svg></div>
               <button class="marker" type="button" style="--x: 5%; --y: 80%" data-note="note-6" aria-label="Note 6" aria-describedby="note-6"><span>6</span></button>
@@ -280,25 +295,33 @@
           </div>
         </div>
       </figure>
+      </div>
+      <div class="item" data-item>
       <p class="ai-block__text" data-reveal="text">15 of 15 failure drills passed on a real iPhone with the live AI. Two of them passed after fixes: answering in Chinese, and locking the screen while recording.</p>
       <p class="ai-block__text" data-reveal="text">I then measured one AI decision, &quot;is this key point covered?&quot;: precision rose from 73.3% to 95.0%, with recall at 100%.</p>
       <p class="ai-block__text" data-reveal="text">The worst mistake is a check mark on a point the user never covered, because the app shows their own words as proof and they stop practising it.</p>
+      </div>
     </section>
     <section class="project-section container ai-block ai-chapter" aria-labelledby="marketing-funnel">
+      <div class="item" data-item>
       <h2 class="section-title" id="marketing-funnel" tabindex="-1" data-reveal="text">Marketing funnel</h2>
       <p class="ai-block__text" data-reveal="text">The concept landing page tests two headlines, and they differ in one line only.</p>
       <p class="ai-block__text" data-reveal="text">Three funnel events are tracked: page viewed → form seen → waitlist joined. Each carries the version and language, never the email. All three were checked in GA4 Realtime.</p>
-      <figure class="ai-landing" data-reveal="figure">
+      <figure class="ai-landing" data-reveal="figure" data-item-split>
         <div class="shot sq" data-squircle="16">
           <img src="/ai/speakup/landing-design-vs-live-560.webp" srcset="/ai/speakup/landing-design-vs-live-560.webp 560w, /ai/speakup/landing-design-vs-live-806.webp 806w" sizes="(min-width: 600px) 560px, calc(100vw - 40px)" width="560" height="688" alt="The landing page design next to the built page, on a phone" loading="lazy" decoding="async">
         </div>
         <figcaption class="caption">Landing page: design (left) and the built page (right)</figcaption>
       </figure>
+      </div>
+      <div class="item" data-item>
       <p class="ai-block__text" data-reveal="text">The plan for reading the data: I expect the biggest drop between seeing the page and reaching the form, because the form is at the bottom and the page is longer on phones. So results are split by device.</p>
       <p class="ai-block__text" data-reveal="text">To detect an assumed lift from 5% to 7%, each version needs about 2,200 visitors, so the test runs to that size before anyone looks.</p>
       <p class="ai-block__text" data-reveal="text">The only numbers so far are my own test traffic. They prove the events arrive, not where people drop off.</p>
+      </div>
     </section>
     <section class="project-section container ai-block ai-chapter" aria-labelledby="what-i-learned">
+      <div class="item" data-item>
       <h2 class="section-title" id="what-i-learned" tabindex="-1" data-reveal="text">What I learned</h2>
       <ul class="ai-limits">
         <li data-reveal="text">A failure needs a designed screen and a next step. An error message alone doesn't help.</li>
@@ -306,6 +329,7 @@
         <li data-reveal="text">A fix has to pass the old tests too. I removed a prompt change for misheard words after it broke an injection test.</li>
         <li data-reveal="text">Numbers from my own testing prove that tracking works. They don't prove that anyone wants the product.</li>
       </ul>
+      </div>
     </section>
     <nav class="ai-more container" aria-label="How this was built">
       <a class="ai-more__link" href="/ai/how-i-build/">How this was built →</a>

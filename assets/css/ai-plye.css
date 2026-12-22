@@ -1,0 +1,118 @@
+/* The Plye page (/ai/plye/): one item per screen (site-design-system.md §5.1a, §15a;
+   plye/plye-page-spec.md §2, §4.1). Header, video, info line, link and disclaimer are shared. */
+/* ---------- First screen: logo, name, headline ---------- */
+.plye-logo { height: clamp(56px, 6.6667vw, 96px); width: auto; align-self: flex-start; margin-bottom: 32px; fill: var(--ink); }
+.plye-headline {
+  margin-top: 24px;
+  max-width: 820px;
+  font-family: var(--font-display);
+  font-size: var(--h2-major-size);
+  line-height: var(--heading-lh);
+  letter-spacing: var(--tracking-display);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* ---------- One item, one screen ---------- */
+.plye-item {
+  min-height: var(--screen);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 72px;
+}
+
+/* ---------- The film: the largest square that fits whole below the nav, 32px clear ---------- */
+.plye-item--film { padding-block: 32px var(--section-gap); }
+.plye-film { width: min(var(--screen) - 64px, 100%); min-width: min(320px, 100%); margin-inline: auto; }
+.plye-film .shot video { object-fit: cover; }
+.video-full { right: 16px; }
+.plye-film .video-toggle:not(.video-full) { right: 64px; }
+.plye-film .shot:has(.video-full[hidden]) .video-toggle:not(.video-full) { right: 16px; }
+.video-full[hidden] { display: none; }
+.video-full__icon { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.js .shot video:fullscreen { opacity: 1; object-fit: contain; background: #000; }
+.plye-film__text { margin-top: 48px; }
+.plye-film__intro {
+  max-width: 640px;
+  font-size: var(--lead-size);
+  line-height: var(--lead-lh);
+  font-weight: var(--lead-weight);
+  color: var(--ink-2);
+}
+.plye-film .info-line { margin-top: 32px; }
+/* Desktop: Type, Stack and Result on one line, even where the film is narrower than the line */
+@media (min-width: 1100px) { .plye-film .info-line { flex-wrap: nowrap; gap: 40px; width: max-content; } }
+
+/* ---------- The five points ---------- */
+.plye-point { display: grid; justify-items: start; }
+.plye-point > .section-title { margin-bottom: 32px; }
+.plye-point > .lead { margin-bottom: 64px; text-wrap: pretty; }
+.plye-point img { display: block; width: 100%; height: auto; }
+.plye-label {
+  font-size: var(--meta-size);
+  line-height: var(--meta-lh);
+  font-weight: var(--meta-weight-strong);
+  letter-spacing: var(--tracking-small);
+  color: var(--ink-3);
+}
+.plye-phone { width: var(--plye-phone, 260px); }
+.plye-phone .plye-label { margin-top: 16px; text-align: center; }
+
+/* 1 and 2, two phones. Phones: one per row; the second gets its own screen when the item is
+   longer than one and a half screens (project.js). */
+.plye-cell { justify-self: center; }
+.plye-cell + .plye-cell { margin-top: 48px; }
+/* Tablet: text on top, the phones side by side */
+@media (min-width: 768px) {
+  .plye-point--phones, .plye-point--between { --plye-phone: 300px; grid-template-columns: 1fr 1fr; }
+  .plye-point--phones > :is(.section-title, .lead), .plye-point--between > :is(.section-title, .lead) { grid-column: 1 / -1; }
+  .plye-cell + .plye-cell { margin-top: 0; }
+}
+/* Desktop: everything on one screen, so the phones also follow the screen's height */
+@media (min-width: 1100px) {
+  .plye-item:not(.plye-item--film) { padding-block: 24px; }
+  .plye-point--phones, .plye-point--between {
+    --plye-phone: min(320px, 25cqw, (var(--screen) - 96px) * .4888);
+    align-items: center;
+    column-gap: 56px;
+  }
+  .plye-point--phones > .lead, .plye-point--between > .lead { margin-bottom: 0; align-self: start; }
+  .plye-point--phones > .section-title, .plye-point--between > .section-title { align-self: end; }
+  /* 1: text, then the two phones */
+  .plye-point--phones { grid-template: 1fr 1fr / minmax(0, 1fr) auto auto; }
+  .plye-point--phones > :is(.section-title, .lead) { grid-column: 1; }
+  .plye-point--phones > .plye-cell { grid-row: 1 / 3; grid-column: 2; }
+  .plye-point--phones > .plye-cell + .plye-cell { grid-column: 3; margin-left: -24px; }
+  /* 2: the text stands between the English and the Chinese screen */
+  .plye-point--between { grid-template: 1fr 1fr / auto minmax(0, 1fr) auto; }
+  .plye-point--between > :is(.section-title, .lead) { grid-column: 2; }
+  .plye-point--between > .plye-cell { grid-row: 1 / 3; grid-column: 1; }
+  .plye-point--between > .plye-cell + .plye-cell { grid-column: 3; }
+}
+
+/* 3, one enlarged card: a single column in the middle of the page */
+.plye-point--card { width: min(760px, 100%); margin-inline: auto; }
+.plye-point--card > .lead { margin-bottom: 48px; }
+.plye-card { width: 100%; max-width: 600px; }
+@media (min-width: 1100px) { .plye-card { max-width: clamp(380px, (var(--screen) - 390px) * 1.1855, 600px); } }
+
+/* 4, two message boxes side by side, labels outside the boxes */
+.plye-messages { width: 100%; display: grid; gap: 40px; }
+.plye-message .plye-label { margin-bottom: 12px; }
+@media (min-width: 768px) { .plye-messages { grid-template-columns: 1fr 1fr; gap: 32px; } }
+
+/* 5, the crop with the text beside its top. A 1px line follows its smooth corners (the outer
+   half of the 2px stroke is clipped away). */
+.plye-crop { width: 100%; max-width: 640px; }
+.plye-crop .sq { position: relative; }
+.plye-crop .sq > svg.sq-shape { z-index: 1; }
+.plye-crop .sq > svg.sq-shape .ring { stroke: var(--line); stroke-width: 2; }
+@media (min-width: 1100px) {
+  .plye-point--crop { grid-template-columns: minmax(0, 640px) minmax(0, 1fr); column-gap: 64px; align-items: start; }
+  .plye-point--crop > .section-title { grid-column: 1 / -1; margin-bottom: 48px; }
+  .plye-point--crop > .lead { grid-area: 2 / 2; margin: -7px 0 0; }   /* the capitals start at the crop's top edge */
+  .plye-point--crop > .plye-crop { grid-area: 2 / 1; }
+}
+
+.plye .ai-more { padding-block: 72px; }

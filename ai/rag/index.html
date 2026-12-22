@@ -80,6 +80,7 @@
       </div>
     </header>
     <section class="project-section container" aria-label="Demo video">
+      <div class="item" data-item>
       <figure class="fig fig--large fig--video" data-reveal="figure">
         <div class="shot sq" data-squircle="16">
           <img class="shot__poster" src="/ai/rag/demo-poster-1200.webp" srcset="/ai/rag/demo-poster-1200.webp 1200w, /ai/rag/demo-poster-1280.webp 1280w" sizes="(min-width: 1280px) 1200px, (min-width: 800px) calc(100vw - 80px), calc(100vw - 40px)" width="1280" height="800" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -92,13 +93,15 @@
           </button>
         </div>
       </figure>
+      </div>
     </section>
     <section class="project-section container ai-block" aria-labelledby="what">
+      <div class="item" data-item>
       <h2 class="section-title" id="what" data-reveal="text">What it does</h2>
       <p class="ai-block__note" data-reveal="text">Runs locally, video only</p>
       <div class="ai-group-steps">
         <ol class="ai-steps">
-          <li class="ai-step" data-reveal="figure">
+          <li class="ai-step" data-reveal="figure" data-item-split>
             <figure>
               <div class="ai-step__shot sq" data-squircle="12">
                 <img src="/ai/rag/step-1-800.webp" srcset="/ai/rag/step-1-800.webp 800w" sizes="(min-width: 1280px) 384px, (min-width: 900px) calc((100vw - 2 * var(--gutter) - 64px) / 3), calc(100vw - 2 * var(--gutter))" alt="" loading="lazy" decoding="async">
@@ -106,7 +109,7 @@
               <figcaption class="ai-step__text"><span class="ai-step__num" aria-hidden="true">1</span><span>It finds the three sections of the spec closest to the question.</span></figcaption>
             </figure>
           </li>
-          <li class="ai-step" data-reveal="figure">
+          <li class="ai-step" data-reveal="figure" data-item-split>
             <figure>
               <div class="ai-step__shot sq" data-squircle="12">
                 <img src="/ai/rag/step-2-800.webp" srcset="/ai/rag/step-2-800.webp 800w" sizes="(min-width: 1280px) 384px, (min-width: 900px) calc((100vw - 2 * var(--gutter) - 64px) / 3), calc(100vw - 2 * var(--gutter))" alt="" loading="lazy" decoding="async">
@@ -114,7 +117,7 @@
               <figcaption class="ai-step__text"><span class="ai-step__num" aria-hidden="true">2</span><span>A small model answers only from those sections and quotes them.</span></figcaption>
             </figure>
           </li>
-          <li class="ai-step" data-reveal="figure">
+          <li class="ai-step" data-reveal="figure" data-item-split>
             <figure>
               <div class="ai-step__shot sq" data-squircle="12">
                 <img src="/ai/rag/step-3-800.webp" srcset="/ai/rag/step-3-800.webp 800w" sizes="(min-width: 1280px) 384px, (min-width: 900px) calc((100vw - 2 * var(--gutter) - 64px) / 3), calc(100vw - 2 * var(--gutter))" alt="" loading="lazy" decoding="async">
@@ -125,8 +128,10 @@
           </li>
         </ol>
       </div>
+      </div>
     </section>
     <section class="project-section container ai-block" aria-labelledby="verified">
+      <div class="item" data-item>
       <h2 class="section-title" id="verified" data-reveal="text">How it was verified</h2>
       <div class="ai-table-wrap" data-reveal="text" tabindex="0" role="region" aria-label="Results table">
         <table class="ai-table">
@@ -139,13 +144,16 @@
         </table>
       </div>
       <p class="ai-block__text" data-reveal="text">20 fake answers with one wrong value each: the check blocked 20 of 20.</p>
+      </div>
     </section>
     <section class="project-section container ai-block" aria-labelledby="limits">
+      <div class="item" data-item>
       <h2 class="section-title" id="limits" data-reveal="text">Known limits</h2>
       <ul class="ai-limits">
         <li data-reveal="text">Only 15 test questions, written by me, with no holdout set.</li>
         <li data-reveal="text">The check can't catch a wrong conclusion drawn from real quotes.</li>
       </ul>
+      </div>
     </section>
     <nav class="ai-more container" aria-label="How this was built">
       <a class="ai-more__link" href="/ai/how-i-build/">How this was built →</a>

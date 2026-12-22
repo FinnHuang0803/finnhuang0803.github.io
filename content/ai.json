@@ -1,7 +1,22 @@
 [
   {
-    "id": "speakup",
+    "id": "plye",
     "order": 1,
+    "group": "product",
+    "wide": true,
+    "title": "Plye",
+    "summary": "A concept iOS keyboard for messages you keep rewriting.",
+    "hover": "Tell it who you're writing to and pick one of three versions. Added words are highlighted.",
+    "tags": ["React", "Remotion", "three.js"],
+    "card": { "light": "#D5E8E8", "dark": "#162627" },
+    "cover": { "1x": "/ai/plye/cover-800.webp", "1200": "/ai/plye/cover-1200.webp", "2x": "/ai/plye/cover-1600.webp", "width": 800, "height": 450 },
+    "fade": { "1x": "/ai/plye/fade-800.webp", "1200": "/ai/plye/fade-1200.webp", "2x": "/ai/plye/fade-1600.webp" },
+    "sizes": "(min-width: 1280px) 800px, (min-width: 1024px) 62vw, 92vw",
+    "loopVideo": "/ai/plye/hover.mp4"
+  },
+  {
+    "id": "speakup",
+    "order": 2,
     "group": "product",
     "wide": true,
     "title": "SpeakUp",
@@ -16,7 +31,7 @@
   },
   {
     "id": "design-qa",
-    "order": 2,
+    "order": 3,
     "group": "internal",
     "title": "Design QA Agent",
     "summary": "Checks a web page against my site's design rules.",
@@ -29,7 +44,7 @@
   },
   {
     "id": "rag",
-    "order": 3,
+    "order": 4,
     "group": "internal",
     "title": "RAG Q&A",
     "summary": "Answers questions about my design spec, quoting the exact lines.",
@@ -42,7 +57,7 @@
   },
   {
     "id": "ad-copy",
-    "order": 4,
+    "order": 5,
     "group": "internal",
     "title": "Ad Copy Variants",
     "summary": "Writes five Meta ad variants, each testing one idea.",
@@ -55,7 +70,7 @@
   },
   {
     "id": "n8n",
-    "order": 5,
+    "order": 6,
     "group": "internal",
     "title": "n8n Automations",
     "summary": "Sorts contact-form messages and emails me a weekly report on my site.",

@@ -95,6 +95,20 @@
   color: var(--ink-2);
 }
 .section-title + .lead { margin-top: 0; }
+
+/* One item per screen (§5.1a): each item is at least as tall as the screen below the nav, its
+   content centred. project.js splits an item longer than one and a half screens. */
+.project { --screen: calc(100vh - var(--nav-h)); }
+@supports (height: 100svh) { .project { --screen: calc(100svh - var(--nav-h)); } }
+.project-section:has(> .item) { display: block; padding-bottom: 0; }
+.item {
+  min-height: var(--screen);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--block-gap);
+  padding-block: 72px;
+}
 figure { margin: 0; }
 
 /* ---------- Phones and markers (§5.2) ---------- */

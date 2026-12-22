@@ -2,7 +2,7 @@
    site-design-system.md §16.4: Try it, What it does, How it was verified, Known limits. */
 
 /* ---------- Text blocks: tighter than the figure gap of project pages ---------- */
-.ai-block { gap: 24px; }
+.ai-block, .ai-block > .item { gap: 24px; }
 .ai-block .section-title { margin-bottom: 8px; }               /* headline to what follows: 32 */
 .ai-block__note {                                              /* "Runs locally, video only" */
   margin-top: -16px;

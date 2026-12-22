@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plye | Finn Huang</title>
+<!-- Opt in to the page transition before anything else loads, so Chrome always sees it (§4.2). -->
+<style>@view-transition { navigation: auto; }</style>
+<meta name="description" content="A concept iOS keyboard for messages you keep rewriting.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plye | Finn Huang">
+<meta property="og:description" content="A concept iOS keyboard for messages you keep rewriting.">
+<meta property="og:url" content="https://finnhuang0803.github.io/ai/plye/">
+<meta property="og:image" content="https://finnhuang0803.github.io/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://finnhuang0803.github.io/share-card.png">
+<script src="/assets/js/theme-init.js"></script>
+<script src="/assets/js/transition.js"></script>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="/assets/fonts/cal-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/transition.css">
+<link rel="stylesheet" href="/assets/css/project.css">
+<link rel="stylesheet" href="/assets/css/ai.css">
+<link rel="stylesheet" href="/assets/css/ai-detail.css">
+<link rel="stylesheet" href="/assets/css/ai-plye.css">
+<script type="module" src="/assets/js/site.js"></script>
+<script type="module" src="/assets/js/project.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navigation bar: identical on every page; only aria-current moves. -->
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a class="site-nav__name" href="/">Finn Huang</a>
+      <nav aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="/">Work</a></li>
+          <li><a class="site-nav__link" href="/ai/" aria-current="page">AI</a></li>
+          <li><a class="site-nav__link" href="/lab/">Lab</a></li>
+          <li><a class="site-nav__link" href="/about/">About</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle sq" data-squircle="12" type="button" aria-label="Switch theme">
+        <svg class="sq-shape" aria-hidden="true"><path class="hover"/><path class="ring"/></svg>
+        <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="theme-toggle-mask" maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
+            <rect x="-4" y="-4" width="32" height="32" fill="#fff"/>
+            <circle class="theme-toggle__cut" cx="17.2" cy="7.6" r="7.4" fill="#000"/>
+          </mask>
+          <g mask="url(#theme-toggle-mask)"><circle class="theme-toggle__disc" cx="12" cy="12" r="5"/></g>
+          <path class="theme-toggle__rays" d="M12 1.8v2M12 20.2v2M1.8 12h2M20.2 12h2M4.79 4.79l1.41 1.41M17.8 17.8l1.41 1.41M4.79 19.21l1.41-1.41M17.8 6.2l1.41-1.41"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page project ai-detail plye">
+    <header class="project-hero container">
+      <a class="back-link" href="/ai/" data-enter>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9.5 5l-5 5 5 5"/></svg>
+        All AI work
+      </a>
+      <div class="project-hero__body">
+        <svg class="plye-logo" viewBox="118.48 91.1 358.32 413.03" aria-hidden="true" data-enter><path d="M297.55,91.1c-99.19.05-179.07,81.68-179.07,180.87v226.83c0,2.94,2.39,5.33,5.33,5.33h168.5c2.94,0,5.33-2.39,5.33-5.33,0-25.97,17.86-48.38,43.07-54.6,78.14-19.28,136.09-89.85,136.09-173.95,0-98.98-80.26-179.21-179.25-179.16ZM367.32,272.55c-1.17,36.51-30.9,66.24-67.4,67.4h0c-38.9,1.24-70.93-29.39-71.97-67.76-.04-1.39-.05-2.79,0-4.21,1.17-36.51,30.9-66.24,67.4-67.4,40.31-1.29,73.25,31.66,71.97,71.97Z"/></svg>
+        <h1 class="project-hero__title" data-enter>Plye</h1>
+        <p class="plye-headline" data-enter>Tired of thinking about how to word it?</p>
+      </div>
+    </header>
+    <section class="plye-item plye-item--film container" aria-label="Film" data-item>
+      <div class="plye-film">
+        <figure class="fig fig--video" data-reveal="figure">
+          <div class="shot sq" data-squircle="16">
+            <img class="shot__poster" src="/ai/plye/demo-poster-1080.webp" srcset="/ai/plye/demo-poster-720.webp 720w, /ai/plye/demo-poster-1080.webp 1080w" sizes="(min-width: 768px) 80vh, 92vw" width="1080" height="1080" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <video class="shot__video" muted loop playsinline preload="none" width="1080" height="1080" data-start="1.2" aria-label="Plye film">
+              <source src="/ai/plye/demo.mp4" type="video/mp4">
+            </video>
+            <button class="video-toggle sq" data-squircle="12" type="button" aria-label="Pause video" data-label-play="Play video" data-label-pause="Pause video">
+              <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
+              <svg class="video-toggle__icon" viewBox="0 0 20 20" aria-hidden="true"><path class="video-toggle__pause" d="M7.5 5.5v9M12.5 5.5v9"/><path class="video-toggle__play" d="M7.5 5.2v9.6l7.4-4.8z"/></svg>
+            </button>
+            <button class="video-toggle video-full sq" data-squircle="12" type="button" aria-label="Full screen" hidden>
+              <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
+              <svg class="video-toggle__icon" viewBox="0 0 20 20" aria-hidden="true"><path class="video-full__icon" d="M11.5 4.5h4v4M15.5 4.5l-4.25 4.25M8.5 15.5h-4v-4M4.5 15.5l4.25-4.25"/></svg>
+            </button>
+          </div>
+        </figure>
+        <div class="plye-film__text" data-reveal="text">
+          <p class="plye-film__intro">Plye is a concept iOS keyboard. Select what you've typed, say who it's for, and it rewrites the message for that person.</p>
+          <dl class="info-line">
+            <div><dt>Type</dt><dd>Product, concept iOS keyboard</dd></div>
+            <div><dt>Stack</dt><dd>React · Remotion · three.js</dd></div>
+            <div><dt>Result</dt><dd>A clickable prototype and a 52-second film</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="plye-item container" aria-labelledby="tone" data-item>
+      <div class="plye-point plye-point--phones">
+        <h2 class="section-title" id="tone" data-reveal="text">The tone depends on who you're writing to</h2>
+        <div class="lead" data-reveal="text">
+          <p>Choose Manager and the message comes out formal. Choose Friend and it's casual and warm. You can still change the tone before you rewrite.</p>
+          <p>If you type &quot;manger&quot;, Plye asks whether you meant manager. If it can't work out who you mean, Rewrite stays off until you give it a role.</p>
+        </div>
+        <div class="plye-cell">
+          <figure class="plye-phone" data-reveal="figure">
+            <img src="/ai/plye/panel-640.webp" srcset="/ai/plye/panel-320.webp 320w, /ai/plye/panel-640.webp 640w, /ai/plye/panel-960.webp 960w" sizes="(min-width: 1280px) 320px, (min-width: 1100px) 25vw, (min-width: 768px) 320px, 260px" width="1310" height="2680" alt="Plye's main panel with Manager chosen" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <div class="plye-cell" data-item-split>
+          <figure class="plye-phone" data-reveal="figure">
+            <img src="/ai/plye/typo-640.webp" srcset="/ai/plye/typo-320.webp 320w, /ai/plye/typo-640.webp 640w, /ai/plye/typo-960.webp 960w" sizes="(min-width: 1280px) 320px, (min-width: 1100px) 25vw, (min-width: 768px) 320px, 260px" width="1310" height="2680" alt="Plye's main panel with &quot;manger&quot; typed and the hint: Did you mean &quot;manager&quot;?" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="plye-item container" aria-labelledby="languages" data-item>
+      <div class="plye-point plye-point--between">
+        <h2 class="section-title" id="languages" data-reveal="text">You can draft in Chinese and send in English</h2>
+        <div class="lead" data-reveal="text">
+          <p>An interviewer gets a formal email, even if you typed one rough line in Chinese.</p>
+          <p>This is the More detail version, which fills in what the draft left out. If you don't want anything added, Close to yours sticks to what you wrote.</p>
+        </div>
+        <div class="plye-cell">
+          <figure class="plye-phone" data-reveal="figure">
+            <img src="/ai/plye/interviewer-en-640.webp" srcset="/ai/plye/interviewer-en-320.webp 320w, /ai/plye/interviewer-en-640.webp 640w, /ai/plye/interviewer-en-960.webp 960w" sizes="(min-width: 1280px) 320px, (min-width: 1100px) 25vw, (min-width: 768px) 320px, 260px" width="1310" height="2680" alt="A one-line Chinese draft in an email, and Plye's More detail version in English" loading="lazy" decoding="async">
+            <figcaption class="plye-label">More detail, in English</figcaption>
+          </figure>
+        </div>
+        <div class="plye-cell" data-item-split>
+          <figure class="plye-phone" data-reveal="figure">
+            <img src="/ai/plye/interviewer-zh-640.webp" srcset="/ai/plye/interviewer-zh-320.webp 320w, /ai/plye/interviewer-zh-640.webp 640w, /ai/plye/interviewer-zh-960.webp 960w" sizes="(min-width: 1280px) 320px, (min-width: 1100px) 25vw, (min-width: 768px) 320px, 260px" width="1310" height="2680" alt="The same email and version with Plye in Chinese" loading="lazy" decoding="async">
+            <figcaption class="plye-label">The same screen in Chinese</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="plye-item container" aria-labelledby="highlight" data-item>
+      <div class="plye-point plye-point--card">
+        <h2 class="section-title" id="highlight" data-reveal="text">Words you didn't write are highlighted</h2>
+        <div class="lead" data-reveal="text">
+          <p>More detail is the only version that can add something. Here it offered to talk through priorities, which wasn't in the draft, so the sentence is marked in peach.</p>
+          <p>The AI does its own marking, so it can miss one. Read the message through before you use it.</p>
+        </div>
+        <figure class="plye-card" data-reveal="figure">
+          <img src="/ai/plye/more-detail-640.webp" srcset="/ai/plye/more-detail-640.webp 640w, /ai/plye/more-detail-1280.webp 1280w" sizes="(min-width: 768px) 600px, 92vw" width="1572" height="1326" alt="The More detail version: Hi, thanks for thinking of me for the vendor report. I can't take it on this week, as the launch needs all of my time. Highlighted: If it's urgent, I'm happy to talk through priorities with you." loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+    <section class="plye-item container" aria-labelledby="meaning" data-item>
+      <div class="plye-point plye-point--messages">
+        <h2 class="section-title" id="meaning" data-reveal="text">It can still get your meaning wrong</h2>
+        <div class="lead" data-reveal="text">
+          <p>The draft says no to the vendor report. This rewrite agrees to do it next week. I staged this one, but a real model could make the same mistake, even in Close to yours.</p>
+          <p>Plye only changes the text in the message box. You press send yourself.</p>
+        </div>
+        <div class="plye-messages">
+          <figure class="plye-message" data-reveal="figure">
+            <figcaption class="plye-label">Draft</figcaption>
+            <img src="/ai/plye/draft-640.webp" srcset="/ai/plye/draft-640.webp 640w, /ai/plye/draft-1280.webp 1280w" sizes="(min-width: 1280px) 584px, (min-width: 768px) 46vw, 92vw" width="1986" height="348" alt="no i can't take the vendor report this week, already full with the launch" loading="lazy" decoding="async">
+          </figure>
+          <figure class="plye-message" data-reveal="figure">
+            <figcaption class="plye-label">Close to yours, simulated</figcaption>
+            <img src="/ai/plye/simulated-640.webp" srcset="/ai/plye/simulated-640.webp 640w, /ai/plye/simulated-1280.webp 1280w" sizes="(min-width: 1280px) 584px, (min-width: 768px) 46vw, 92vw" width="1986" height="348" alt="Hi, I can take the vendor report next week." loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="plye-item container" aria-labelledby="undo" data-item>
+      <div class="plye-point plye-point--crop">
+        <h2 class="section-title" id="undo" data-reveal="text">Undo goes back to what you typed</h2>
+        <div class="lead" data-reveal="text">
+          <p>If you tap Use on one version and then on another, Undo skips both and brings back your own draft.</p>
+          <p>The Undo bar covers the Use buttons for five seconds. Making the cards shorter would have cut off the longest message, so the bar stays.</p>
+        </div>
+        <figure class="plye-crop" data-reveal="figure">
+          <div class="sq" data-squircle="16"><img src="/ai/plye/undo-bar-640.webp" srcset="/ai/plye/undo-bar-640.webp 640w, /ai/plye/undo-bar-1280.webp 1280w" sizes="(min-width: 1100px) 640px, (min-width: 768px) 640px, 92vw" width="2358" height="1434" alt="The Replaced bar with its Undo button, over the bottom of the version cards" loading="lazy" decoding="async"><svg class="sq-shape" aria-hidden="true"><path class="ring"/></svg></div>
+        </figure>
+      </div>
+    </section>
+    <nav class="ai-more container" aria-label="How this was built">
+      <a class="ai-more__link" href="/ai/how-i-build/">How this was built →</a>
+    </nav>
+    <aside class="project-disclaimer container" aria-label="Disclaimer">
+      <p data-reveal="text">Plye is a concept project and isn't available to download. It has no working AI and no user data was collected. Claude wrote the example messages following Plye's rules, and I chose them. On a real iPhone, a keyboard like this has no internet access until the user turns it on.</p>
+    </aside>
+  </main>
+
+  <!-- Footer: identical on every page. -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__credit">Finn Huang · Made with Claude Code</p>
+      <ul class="site-footer__links">
+        <li><a class="site-footer__link" href="https://www.linkedin.com/in/finn-huang-227323421" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a class="site-footer__link" href="https://www.behance.net/huangjack2" target="_blank" rel="noopener">Behance</a></li>
+        <li><a class="site-footer__link" href="/Finn-Huang-Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+        <li><a class="site-footer__link" href="/Finn-Huang-Resume-zh.pdf" target="_blank" rel="noopener" lang="zh-Hant">中文履歷</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
