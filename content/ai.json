@@ -5,14 +5,15 @@
     "group": "product",
     "wide": true,
     "title": "Plye",
-    "summary": "A concept iOS keyboard for messages you keep rewriting.",
-    "hover": "Tell it who you're writing to and pick one of three versions. Added words are highlighted.",
+    "summary": "A simple way to handle all kinds of conversations.",
+    "hover": "Type the way you normally do. This product words it for whoever's reading.",
     "tags": ["React", "Remotion", "three.js"],
     "card": { "light": "#D5E8E8", "dark": "#162627" },
     "cover": { "1x": "/ai/plye/cover-800.webp", "1200": "/ai/plye/cover-1200.webp", "2x": "/ai/plye/cover-1600.webp", "width": 800, "height": 450 },
     "fade": { "1x": "/ai/plye/fade-800.webp", "1200": "/ai/plye/fade-1200.webp", "2x": "/ai/plye/fade-1600.webp" },
     "sizes": "(min-width: 1280px) 800px, (min-width: 1024px) 62vw, 92vw",
-    "loopVideo": "/ai/plye/hover.mp4"
+    "hoverVideo": "/ai/plye/hover.mp4",
+    "softVideo": true
   },
   {
     "id": "speakup",

@@ -212,6 +212,7 @@ body { position: relative; background: transparent; }
 }
 .card__video { opacity: 0; transition: opacity 200ms ease; }
 .card__video.is-on { opacity: 1; transition: none; }   /* appears at once: its first frame is the cover */
+.card__video--soft.is-on { transition: opacity 200ms ease; }   /* ...except where the cover is another picture (Plye) */
 
 /* Fade band (§4.2.1): generated from the cover's bottom row, fading out onto the card tint, so
    there is no hard line between picture and text. The cover itself is never covered or faded. */

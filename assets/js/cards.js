@@ -1,7 +1,7 @@
 // Project cards on Home (site-design-system.md §4.2, §4.3).
 // Cards are built from /content/projects.json, so adding a project needs no code change.
 // The AI page (§16) uses the same cards with its own data file and link prefix (initCards
-// options; the defaults are Home's), plus one wide card whose video loops while in view.
+// options; the defaults are Home's), plus wide cards; a wide card can loop its video while in view.
 //
 // Hover (mouse only):
 // - One spring per card (spring-state) drives everything at once: lift, scale, shadow,
@@ -70,6 +70,7 @@ function buildCard(p, i, prefix) {
     video = el("video", "card__video", { muted: "", playsinline: "", loop: "", preload: "none", "aria-hidden": "true", tabindex: "-1" });
     video.muted = true;
     video.dataset.src = p.hoverVideo || p.loopVideo;
+    if (p.softVideo) video.classList.add("card__video--soft");   // the cover is not its first frame: fade in
     cover.appendChild(video);
   }
 
@@ -105,7 +106,7 @@ function buildCard(p, i, prefix) {
   a.appendChild(lift);
   li.appendChild(a);
 
-  return { id: p.id, loop: !!p.loopVideo, li, a, lift, shadow, bg, body, ring, img, fade, video, text, title, summary, more, tags, delta: 0, shift: 0, w: 0, h: 0, hovered: false, enterAt: 0, leaveTimer: 0 };
+  return { id: p.id, loop: !!p.loopVideo, soft: !!p.softVideo, li, a, lift, shadow, bg, body, ring, img, fade, video, text, title, summary, more, tags, delta: 0, shift: 0, w: 0, h: 0, hovered: false, enterAt: 0, leaveTimer: 0 };
 }
 
 // ---------- The card's squircle, able to grow downward on hover ----------
@@ -170,7 +171,7 @@ function render(card, p) {
 // ---------- Hover video ----------
 function playVideo(card) {
   const v = card.video;
-  if (!v || card.loop) return;
+  if (!v || card.loop || (card.soft && reduceMotion.matches)) return;   // soft: with reduced motion only the cover (§16.2)
   if (!v.src) { v.src = v.dataset.src; v.preload = "auto"; }
   clearTimeout(card.videoReset);
   card.videoWanted = true;
