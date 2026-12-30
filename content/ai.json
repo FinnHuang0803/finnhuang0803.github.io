@@ -62,7 +62,7 @@
     "group": "internal",
     "title": "Ad Copy Variants",
     "summary": "Writes five Meta ad variants, each testing one idea.",
-    "hover": "A second check flags weak variants. On the same 40 ads, its false alarms dropped from 11 to 0.",
+    "hover": "A second check flags weak variants.",
     "tags": ["LLM-as-a-judge", "Structured output", "Cloudflare Workers"],
     "card": { "light": "#EDE3D3", "dark": "#28231B" },
     "cover": { "1x": "/ai/ad-copy/cover-800.webp", "1200": "/ai/ad-copy/cover-1200.webp", "2x": "/ai/ad-copy/cover-1600.webp", "width": 800, "height": 600 },

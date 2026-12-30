@@ -160,6 +160,7 @@
       <h2 class="section-title" id="limits" data-reveal="text">Known limits</h2>
       <ul class="ai-limits">
         <li data-reveal="text">Only one test page. Claude Code drafted the rules and I reviewed and confirmed them, both knowing the planted issues.</li>
+        <li data-reveal="text">v5 found every planted issue but did not pass its own rule. Two dismissals were right but not quoted word for word, so code rejected them. That also failed the check that every decoy dismissal points to its exception. One run used 213,798 tokens, over the target of 188,022.</li>
         <li data-reveal="text">When to stop and ask a person is still left to the model. Claude handled the same kind of row differently on two pages.</li>
       </ul>
       </div>

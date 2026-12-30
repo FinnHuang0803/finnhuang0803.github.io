@@ -83,6 +83,16 @@
 .howto-evidence .ai-table { min-width: 880px; }
 .howto-evidence td { font-size: var(--meta-size); line-height: var(--meta-lh); }
 .howto-evidence__empty { color: var(--ink-3); }
+/* A link in the table: the .ai-more__link style at table size. */
+.howto-evidence__link {
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  border-radius: 4px;
+}
 
 /* An excerpt holding a table may use the full width, so wide tables fit at 1440. */
 .howto-excerpt:has(.ai-table) { max-width: none; }

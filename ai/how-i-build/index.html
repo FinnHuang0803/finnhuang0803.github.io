@@ -199,7 +199,7 @@
       <div class="howto-excerpts">
         <figure class="howto-excerpt sq" data-squircle="16" data-reveal="text">
           <svg class="sq-shape" aria-hidden="true"><path class="fill"/></svg>
-          <figcaption class="howto-excerpt__source">task-10/README.md, one AI decision measured version by version</figcaption>
+          <figcaption class="howto-excerpt__source">task-10/README.md and task-10/eval/versions.md, one AI decision measured version by version</figcaption>
           <p class="howto-excerpt__text">Pass rule for each version: precision higher than the version it builds on, recall ≥ 97%, regression 21/21.</p>
           <p class="howto-scroll__hint" aria-hidden="true">Scroll →</p><div class="howto-scroll"><div class="ai-table-wrap" tabindex="0" role="region" aria-label="Excerpt table">
             <table class="ai-table">
@@ -212,6 +212,9 @@
               </tbody>
             </table>
           </div></div>
+          <blockquote class="howto-excerpt__quote"><p class="howto-excerpt__text">v4 was judged on 6 runs, because some of its gains were on judgements that changed from run to run. In 2 of the 6 runs it still quoted the Chinese system note as the user's words.</p>
+          <p class="howto-excerpt__text">Failed the corrected rule: instruction text used as userQuote in 2 of 6 runs. Precision, recall and regression passed.</p>
+          <p class="howto-excerpt__text">The test set has only 20 answers, and the prompt was tuned on the same set, so the real-world numbers are probably lower.</p></blockquote>
         </figure>
       </div>
       </div>
@@ -243,7 +246,8 @@
     <section class="project-section container ai-block" aria-labelledby="role">
       <div class="item" data-item>
       <h2 class="section-title" id="role" data-reveal="text">What I do, what AI does</h2>
-      <p class="ai-block__text" data-reveal="text">I define the product and write the spec, including the test cases and their expected answers. I also decide every trade-off.</p>
+      <p class="ai-block__text" data-reveal="text">I define the product and write the spec. I also decide every trade-off.</p>
+      <p class="ai-block__text" data-reveal="text">I write or confirm the expected answers in the tests. For Design QA Agent, Claude Code drafted the rule table, and I reviewed and confirmed it.</p>
       <p class="ai-block__text" data-reveal="text">I review each step before the next one. I ran every phone test on my own iPhone, and I sign in to accounts such as Google myself.</p>
       <p class="ai-block__text" data-reveal="text">Claude Code writes the code and the tests, and revises the prompts from the test results. It also drew the Pencil screens from my direction and feedback.</p>
       </div>
@@ -257,14 +261,14 @@
           <tbody>
             <tr><th scope="row">Plye</th><td>plye/<wbr><span class="howto-nowrap">plye-handoff.md</span></td><td>plye/<wbr><span class="howto-nowrap">plye-handoff.md</span>,<br>plye/<wbr><span class="howto-nowrap">plye-storyboard-v7.md</span></td><td>plye/<wbr>prototype,<br>plye/<wbr>video</td><td class="howto-evidence__empty">–</td><td class="howto-evidence__empty">–</td></tr>
             <tr><th scope="row">SpeakUp</th><td><span class="howto-nowrap">task-07</span>/<wbr><span class="howto-nowrap">product-definition.md</span></td><td><span class="howto-nowrap">task-08</span>/<wbr>brief.md,<br><span class="howto-nowrap">task-08</span>/<wbr><span class="howto-nowrap">design-spec.md</span>,<br><span class="howto-nowrap">task-09</span>/<wbr>handoff.md</td><td><span class="howto-nowrap">task-09</span>/<wbr>app</td><td><span class="howto-nowrap">task-10</span>/<wbr>eval/<wbr>versions.md</td><td><span class="howto-nowrap">task-08</span> landing page (live)</td></tr>
-            <tr><th scope="row">Design QA Agent</th><td><span class="howto-nowrap">task-12</span>/<wbr>decisions.md</td><td><span class="howto-nowrap">task-12</span>/<wbr><span class="howto-nowrap">mcp-server-spec.md</span></td><td><span class="howto-nowrap">task-12</span>/<wbr>lib,<br><span class="howto-nowrap">task-12</span>/<wbr>mcp</td><td><span class="howto-nowrap">task-12</span>/<wbr>decisions.md,<br><span class="howto-nowrap">task-12</span>/<wbr>eval/<wbr>versions.md</td><td class="howto-evidence__empty">–</td></tr>
+            <tr><th scope="row">Design QA Agent</th><td><span class="howto-nowrap">task-12</span>/<wbr>decisions.md</td><td><span class="howto-nowrap">task-12</span>/<wbr><span class="howto-nowrap">mcp-server-spec.md</span></td><td><span class="howto-nowrap">task-12</span>/<wbr>lib,<br><span class="howto-nowrap">task-12</span>/<wbr>mcp</td><td><span class="howto-nowrap">task-12</span>/<wbr>decisions.md,<br><span class="howto-nowrap">task-12</span>/<wbr>eval/<wbr>versions.md</td><td><a class="howto-evidence__link" href="https://github.com/FinnHuang0803/design-qa-agent" target="_blank" rel="noopener" aria-label="Code on GitHub (opens in a new tab)">Code on GitHub ↗</a></td></tr>
             <tr><th scope="row">RAG Q&amp;A</th><td><span class="howto-nowrap">task-11</span>/<wbr>decisions.md</td><td><span class="howto-nowrap">task-11</span>/<wbr>handoff.md</td><td><span class="howto-nowrap">task-11</span>/<wbr>lib</td><td><span class="howto-nowrap">task-11</span>/<wbr>decisions.md,<br><span class="howto-nowrap">task-11</span>/<wbr>README.md</td><td class="howto-evidence__empty">–</td></tr>
             <tr><th scope="row">Ad Copy Variants</th><td><span class="howto-nowrap">task-05</span>/<wbr><span class="howto-nowrap">ad-research.md</span></td><td><span class="howto-nowrap">task-05</span>/<wbr>handoff.md</td><td><span class="howto-nowrap">task-05</span>/<wbr>src</td><td class="howto-evidence__empty">–</td><td>Live tool</td></tr>
             <tr><th scope="row">n8n Automations</th><td><span class="howto-nowrap">task-06</span>/<wbr>handoff.md</td><td><span class="howto-nowrap">task-06</span>/<wbr>handoff.md</td><td><span class="howto-nowrap">task-04</span>/<wbr>workflow.json,<br><span class="howto-nowrap">task-06</span>/<wbr>workflow.json</td><td><span class="howto-nowrap">task-04</span>/<wbr>README.md</td><td>Runs on my PC: real weekly reports</td></tr>
           </tbody>
         </table>
       </div></div>
-      <p class="ai-block__text" data-reveal="text">These files are in my private project folders. I'm happy to walk through any of them in an interview.</p>
+      <p class="ai-block__text" data-reveal="text">Design QA Agent is public on GitHub. I'm happy to show the other files in an interview.</p>
       </div>
     </section>
   </main>
