@@ -31,6 +31,7 @@
 
 /* ---------- Try it (Ad Copy): the About page's primary pill button ---------- */
 .ai-try { display: flex; }
+.project-hero .ai-try { margin-top: 32px; }   /* Design QA: the code link under Type / Stack / Result */
 .btn {
   --h: 44px;
   position: relative;
